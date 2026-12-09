@@ -6,8 +6,9 @@ Credify builds into two production processes:
 - a compiled Express API started with `pnpm --dir server start`.
 
 The repository is deployable on any Node.js host that supports separate client
-and API services. It does not currently include a provider-specific manifest or
-container image.
+and API services. The API includes a multi-stage Dockerfile and an EC2-compatible
+Compose configuration. See [Docker deployment on AWS](../server/DEPLOYMENT.md)
+for build, runtime configuration, and ECR push commands.
 
 **Last reviewed:** 2026-10-03 · **Workspace version:** 1.6.1
 

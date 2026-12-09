@@ -335,6 +335,8 @@ Pass `major`, `minor`, or `patch` to `pnpm version:increment` to choose the bump
 The server build emits `server/dist/server.js`; start it with
 `pnpm --dir server start`. See [Deployment](./docs/DEPLOYMENT.md) for the
 production topology, environment matrix, and release checklist.
+For the API Docker image, EC2 Compose setup, and ECR push commands, see
+[Docker deployment on AWS](./server/DEPLOYMENT.md).
 
 ## Security and Reliability Foundations
 

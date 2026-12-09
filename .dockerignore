@@ -1,0 +1,22 @@
+# The Docker build uses the repository root; allow only server build inputs.
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!client/
+!client/package.json
+!server/
+!server/package.json
+!server/tsconfig.json
+!server/tsconfig.build.json
+!server/src/
+!server/src/**
+
+# Keep secrets and generated files out, including any placed under src.
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/node_modules
+**/dist
+**/*.log

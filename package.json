@@ -1,6 +1,6 @@
 {
   "name": "Credify",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -33,7 +33,7 @@
   "packageManager": "pnpm@12.11.2",
   "engines": {
     "node": ">=22.13.0",
-    "pnpm": ">=11.9.0 <12"
+    "pnpm": ">=11.9.0 <13"
   },
   "type": "module",
   "devDependencies": {
