@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { AuthShell } from "@/components/auth/AuthShell";
+import { PRIMARY_BUTTON_CLASS } from "@/components/ui/buttonStyles";
 import { API_BASE_URL as API_BASE } from "@/lib/apiBaseUrl";
 
 type Status = "pending" | "success" | "error";
@@ -62,7 +63,7 @@ function VerifyEmailInner() {
         description="We are confirming your verification link."
       >
         <div className="mt-7 text-center" role="status" aria-live="polite">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-indigo-100/80 bg-indigo-50 text-indigo-600 shadow-sm dark:border-indigo-900/40 dark:bg-indigo-950/50 dark:text-indigo-400">
+          <div className="border-border bg-primary-container text-primary mx-auto flex h-12 w-12 items-center justify-center rounded-xl border">
             <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" />
           </div>
           <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
@@ -83,10 +84,7 @@ function VerifyEmailInner() {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-200/80 bg-emerald-50 text-emerald-600 shadow-sm dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-400">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
-          <Link
-            href="/login"
-            className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-linear-to-r from-indigo-600 via-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 active:scale-[0.99]"
-          >
+          <Link href="/login" className={`mt-6 w-full ${PRIMARY_BUTTON_CLASS}`}>
             Go to sign in
           </Link>
         </div>
@@ -112,7 +110,7 @@ function VerifyEmailInner() {
           <span>Need a new link? </span>
           <Link
             href="/register"
-            className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline dark:text-indigo-400 dark:hover:text-indigo-300"
+            className="text-primary decoration-primary/40 hover:decoration-primary font-semibold underline underline-offset-4"
           >
             Register again
           </Link>
@@ -133,7 +131,7 @@ export default function VerifyEmailPage() {
         >
           <div className="mt-7 flex justify-center" role="status">
             <Loader2
-              className="h-6 w-6 animate-spin text-indigo-600 dark:text-indigo-400"
+              className="text-primary h-6 w-6 animate-spin"
               aria-label="Loading"
             />
           </div>

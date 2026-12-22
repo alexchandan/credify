@@ -176,7 +176,7 @@ function ProgressBar() {
       className="pointer-events-none fixed top-0 right-0 left-0 z-9999 h-[2.5px] overflow-hidden bg-transparent"
     >
       <div
-        className="h-full bg-linear-to-r from-cyan-500 via-cyan-400 to-emerald-400 shadow-[0_0_12px_rgba(6,182,212,0.9),0_0_6px_rgba(52,211,153,0.8)] transition-all duration-200 ease-out"
+        className="bg-primary h-full transition-all duration-200 ease-out"
         style={{
           width: `${progress}%`,
           opacity: isVisible ? 1 : 0,

@@ -205,7 +205,7 @@ export default function EditJobPage() {
         </p>
         <Link
           href="/recruiter/jobs"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-semibold text-white"
+          className="bg-primary text-on-primary hover:bg-primary-hover mt-6 inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold"
         >
           Back to all jobs
         </Link>
@@ -218,7 +218,7 @@ export default function EditJobPage() {
       <div className="mb-6">
         <Link
           href="/recruiter/jobs"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-cyan-600 dark:text-slate-400 dark:hover:text-cyan-400"
+          className="text-muted hover:text-primary inline-flex items-center gap-1.5 text-xs font-semibold transition"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to all jobs
@@ -226,7 +226,7 @@ export default function EditJobPage() {
       </div>
 
       <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-        <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-700 dark:border-cyan-400/30 dark:bg-cyan-400/10 dark:text-cyan-300">
+        <div className="border-border bg-primary-container text-on-primary-container inline-flex items-center gap-2 rounded-md border px-3 py-1 text-xs font-semibold">
           <BriefcaseBusiness className="h-3.5 w-3.5" />
           Edit Job Listing
         </div>
@@ -271,7 +271,7 @@ export default function EditJobPage() {
                 maxLength={150}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 mt-1.5 w-full rounded-lg border px-3.5 py-2.5 text-sm transition outline-none focus:ring-2"
               />
               {fieldErrors.title && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -294,7 +294,7 @@ export default function EditJobPage() {
                   onChange={(e) =>
                     setEmploymentType(e.target.value as typeof employmentType)
                   }
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 mt-1.5 w-full rounded-lg border px-3.5 py-2.5 text-sm transition outline-none focus:ring-2"
                 >
                   <option value="full_time">Full Time</option>
                   <option value="part_time">Part Time</option>
@@ -316,7 +316,7 @@ export default function EditJobPage() {
                   onChange={(e) =>
                     setExperienceLevel(e.target.value as typeof experienceLevel)
                   }
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 mt-1.5 w-full rounded-lg border px-3.5 py-2.5 text-sm transition outline-none focus:ring-2"
                 >
                   <option value="entry">Entry Level</option>
                   <option value="mid">Mid Level</option>
@@ -335,7 +335,7 @@ export default function EditJobPage() {
 
             <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-100 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300">
+                <div className="border-border bg-primary-container text-primary flex h-10 w-10 items-center justify-center rounded-lg border">
                   <Globe className="h-5 w-5" />
                 </div>
                 <div>
@@ -352,7 +352,7 @@ export default function EditJobPage() {
                 id="edit-is-remote"
                 checked={isRemote}
                 onChange={(e) => setIsRemote(e.target.checked)}
-                className="h-5 w-5 rounded-md border-slate-300 text-cyan-600 focus:ring-cyan-500 dark:border-slate-700 dark:bg-slate-900"
+                className="border-border-strong accent-primary focus:ring-primary h-5 w-5 rounded-md"
               />
             </div>
 
@@ -377,7 +377,7 @@ export default function EditJobPage() {
                     }
                   }}
                   placeholder="e.g. San Francisco, CA or London, UK"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 w-full rounded-lg border px-3.5 py-2.5 text-sm transition outline-none focus:ring-2"
                 />
                 <button
                   type="button"
@@ -395,7 +395,7 @@ export default function EditJobPage() {
                       key={loc}
                       className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
-                      <MapPin className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
+                      <MapPin className="text-primary h-3 w-3" />
                       {loc}
                       <button
                         type="button"
@@ -430,7 +430,7 @@ export default function EditJobPage() {
                     }
                   }}
                   placeholder="e.g. React, TypeScript, Docker..."
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 w-full rounded-lg border px-3.5 py-2.5 text-sm transition outline-none focus:ring-2"
                 />
                 <button
                   type="button"
@@ -446,13 +446,13 @@ export default function EditJobPage() {
                   {skills.map((skill) => (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300"
+                      className="border-border bg-primary-container text-on-primary-container inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold"
                     >
                       {skill}
                       <button
                         type="button"
                         onClick={() => removeSkill(skill)}
-                        className="rounded-full p-0.5 hover:bg-cyan-200/60 dark:hover:bg-cyan-900"
+                        className="hover:bg-primary/15 rounded-full p-0.5"
                       >
                         <X className="h-3 w-3" />
                       </button>
@@ -467,7 +467,7 @@ export default function EditJobPage() {
                     key={s}
                     type="button"
                     onClick={() => addSkill(s)}
-                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs text-slate-600 transition hover:border-cyan-500 hover:text-cyan-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
+                    className="border-border-strong bg-surface text-muted hover:border-primary hover:bg-primary-container hover:text-on-primary-container inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs transition"
                   >
                     <Plus className="h-3 w-3" />
                     {s}
@@ -495,7 +495,7 @@ export default function EditJobPage() {
                   id="edit-currency"
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 mt-1.5 w-full rounded-lg border px-3.5 py-2.5 text-sm transition outline-none focus:ring-2"
                 >
                   {CURRENCIES.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -518,7 +518,7 @@ export default function EditJobPage() {
                   min="0"
                   value={salaryMin}
                   onChange={(e) => setSalaryMin(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 mt-1.5 w-full rounded-lg border px-3.5 py-2.5 text-sm transition outline-none focus:ring-2"
                 />
               </div>
 
@@ -535,7 +535,7 @@ export default function EditJobPage() {
                   min="0"
                   value={salaryMax}
                   onChange={(e) => setSalaryMax(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 mt-1.5 w-full rounded-lg border px-3.5 py-2.5 text-sm transition outline-none focus:ring-2"
                 />
               </div>
             </div>
@@ -567,7 +567,7 @@ export default function EditJobPage() {
                 maxLength={1000}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 p-4 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 w-full rounded-lg border p-4 text-sm transition outline-none focus:ring-2"
               />
               {fieldErrors.description && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -588,7 +588,7 @@ export default function EditJobPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-cyan-600 via-cyan-600 to-cyan-700 px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-cyan-600/25 transition hover:from-cyan-500 hover:to-cyan-600 hover:shadow-lg active:scale-[0.98] disabled:opacity-50 sm:w-auto"
+              className="bg-primary text-on-primary hover:bg-primary-hover inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-6 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-50 sm:w-auto"
             >
               {isSubmitting ? (
                 <>

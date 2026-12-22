@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -19,6 +19,13 @@ import {
   X,
   XCircle,
 } from "lucide-react";
+import { STATUS_DETAILS } from "@/components/applications/statusMeta";
+import {
+  FOCUS_RING_CLASS,
+  INPUT_CONTROL_CLASS,
+  PRIMARY_BUTTON_COMPACT_CLASS,
+} from "@/components/ui/buttonStyles";
+import { ModalDialog } from "@/components/ui/ModalDialog";
 import { apiRequest } from "@/lib/apiClient";
 import { getErrorMessage } from "@/lib/formErrors";
 import { formatSalary } from "@/lib/jobData";
@@ -28,54 +35,8 @@ import type { Application, ApplicationStatus } from "@/types/application";
 type StatusTab =
   "all" | "active" | "shortlisted" | "hired" | "rejected" | "withdrawn";
 
-function statusBadge(status: ApplicationStatus) {
-  switch (status) {
-    case "applied":
-      return {
-        label: "Applied",
-        classes:
-          "bg-blue-50 text-blue-700 ring-1 ring-blue-600/20 dark:bg-blue-950/40 dark:text-blue-300 dark:ring-blue-500/30",
-        dot: "bg-blue-500",
-      };
-    case "under_review":
-      return {
-        label: "Under Review",
-        classes:
-          "bg-amber-50 text-amber-700 ring-1 ring-amber-600/20 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-500/30",
-        dot: "bg-amber-500",
-      };
-    case "shortlisted":
-      return {
-        label: "Shortlisted 🎉",
-        classes:
-          "bg-cyan-50 text-cyan-700 ring-1 ring-cyan-600/20 dark:bg-cyan-950/40 dark:text-cyan-300 dark:ring-cyan-500/30",
-        dot: "bg-cyan-500",
-      };
-    case "hired":
-      return {
-        label: "Hired ✨",
-        classes:
-          "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-500/30",
-        dot: "bg-emerald-500",
-      };
-    case "rejected":
-      return {
-        label: "Not Selected",
-        classes:
-          "bg-rose-50 text-rose-700 ring-1 ring-rose-600/20 dark:bg-rose-950/40 dark:text-rose-300 dark:ring-rose-500/30",
-        dot: "bg-rose-500",
-      };
-    case "withdrawn":
-      return {
-        label: "Withdrawn",
-        classes:
-          "bg-slate-100 text-slate-700 ring-1 ring-slate-400/20 dark:bg-slate-800 dark:text-slate-300",
-        dot: "bg-slate-400",
-      };
-  }
-}
-
 export default function CandidateApplicationsPage() {
+  const searchInputId = useId();
   const [applications, setApplications] = useState<Application[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -86,6 +47,7 @@ export default function CandidateApplicationsPage() {
   const [withdrawingApp, setWithdrawingApp] = useState<Application | null>(
     null,
   );
+  const [withdrawError, setWithdrawError] = useState<string | null>(null);
   const [actionLoading, setActionLoading] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -149,6 +111,7 @@ export default function CandidateApplicationsPage() {
   async function confirmWithdraw() {
     if (!withdrawingApp) return;
     setActionLoading(true);
+    setWithdrawError(null);
     try {
       await apiRequest(`/applications/${withdrawingApp._id}/status`, {
         method: "PATCH",
@@ -165,7 +128,7 @@ export default function CandidateApplicationsPage() {
       showToast("Application withdrawn.");
       setWithdrawingApp(null);
     } catch (err) {
-      alert(getErrorMessage(err));
+      setWithdrawError(getErrorMessage(err));
     } finally {
       setActionLoading(false);
     }
@@ -212,12 +175,12 @@ export default function CandidateApplicationsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Toast */}
       {toastMsg && (
         <aside
           aria-label="Notification alert"
-          className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-between gap-2.5 rounded-xl border border-cyan-500/20 bg-cyan-600 px-4 py-3 text-xs font-semibold text-white shadow-xl shadow-cyan-950/20 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:justify-start sm:text-sm"
+          className="border-border bg-primary text-on-primary fixed inset-x-4 bottom-4 z-50 flex items-center justify-between gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold shadow-lg sm:inset-x-auto sm:right-6 sm:bottom-6 sm:justify-start sm:text-sm"
         >
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
@@ -227,7 +190,7 @@ export default function CandidateApplicationsPage() {
             type="button"
             onClick={() => setToastMsg(null)}
             aria-label="Dismiss toast"
-            className="ml-2 rounded-md p-1 text-cyan-200 hover:text-white sm:hidden"
+            className="text-on-primary/70 hover:text-on-primary ml-2 rounded-md p-1 sm:hidden"
           >
             <X className="h-4 w-4" />
           </button>
@@ -237,7 +200,7 @@ export default function CandidateApplicationsPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-700 dark:border-cyan-400/30 dark:bg-cyan-400/10 dark:text-cyan-300">
+          <div className="border-border bg-primary-container text-on-primary-container inline-flex items-center gap-2 rounded-md border px-3 py-1 text-xs font-semibold">
             <FileText className="h-3.5 w-3.5" />
             Candidate Career Hub
           </div>
@@ -251,11 +214,8 @@ export default function CandidateApplicationsPage() {
         </div>
 
         <div>
-          <Link
-            href="/jobs"
-            className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-cyan-600 via-cyan-600 to-cyan-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-cyan-600/20 transition hover:from-cyan-500 hover:to-cyan-600 active:scale-[0.98]"
-          >
-            <BriefcaseBusiness className="h-4 w-4" />
+          <Link href="/jobs" className={PRIMARY_BUTTON_COMPACT_CLASS}>
+            <BriefcaseBusiness className="h-4 w-4" aria-hidden="true" />
             Browse More Jobs
           </Link>
         </div>
@@ -288,10 +248,10 @@ export default function CandidateApplicationsPage() {
               >
                 {tab.label}
                 <span
-                  className={`py-0.2 rounded-full px-1.5 text-[10px] ${
+                  className={`rounded-full px-1.5 py-0.5 text-[11px] ${
                     isSelected
                       ? "bg-slate-700 text-slate-200 dark:bg-slate-200 dark:text-slate-800"
-                      : "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                      : "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
                   }`}
                 >
                   {counts[tab.key] || 0}
@@ -302,13 +262,20 @@ export default function CandidateApplicationsPage() {
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <label htmlFor={searchInputId} className="sr-only">
+            Search applications by role or company
+          </label>
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400"
+            aria-hidden="true"
+          />
           <input
+            id={searchInputId}
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search role or company..."
-            className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pr-3 pl-9 text-xs text-slate-900 transition outline-none placeholder:text-slate-400 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:ring-cyan-500/30"
+            className={`${INPUT_CONTROL_CLASS} py-2 pl-9 text-xs`}
           />
         </div>
       </div>
@@ -344,7 +311,7 @@ export default function CandidateApplicationsPage() {
         </div>
       ) : filteredApps.length === 0 ? (
         <div className="mt-12 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 p-12 text-center dark:border-slate-800">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-cyan-50 text-cyan-600 dark:bg-cyan-950/50 dark:text-cyan-400">
+          <div className="border-border bg-primary-container text-primary flex h-12 w-12 items-center justify-center rounded-xl border">
             <BriefcaseBusiness className="h-7 w-7" />
           </div>
           <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
@@ -359,7 +326,7 @@ export default function CandidateApplicationsPage() {
           </p>
           <Link
             href="/jobs"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-md transition hover:bg-cyan-500"
+            className="bg-primary text-on-primary hover:bg-primary-hover mt-6 inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition"
           >
             Explore Jobs
             <ArrowRight className="h-4 w-4" />
@@ -368,7 +335,8 @@ export default function CandidateApplicationsPage() {
       ) : (
         <div className="mt-6 space-y-4">
           {filteredApps.map((app) => {
-            const badge = statusBadge(app.status);
+            const statusMeta = STATUS_DETAILS[app.status];
+            const StatusIcon = statusMeta.icon;
             const isTerminal =
               app.status === "withdrawn" ||
               app.status === "rejected" ||
@@ -390,7 +358,7 @@ export default function CandidateApplicationsPage() {
                       className="h-12 w-12 rounded-xl object-cover ring-1 ring-slate-200 dark:ring-slate-700"
                     />
                   ) : (
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300">
+                    <div className="border-border bg-primary-container text-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border">
                       <Building2 className="h-6 w-6" />
                     </div>
                   )}
@@ -399,17 +367,18 @@ export default function CandidateApplicationsPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         href={`/jobs/${app.jobId}`}
-                        className="text-base font-bold text-slate-900 transition hover:text-cyan-600 dark:text-white dark:hover:text-cyan-400"
+                        className="text-foreground hover:text-primary text-base font-semibold underline-offset-4 transition hover:underline"
                       >
                         {app.job?.title || "Job Posting"}
                       </Link>
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge.classes}`}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusMeta.className}`}
                       >
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full ${badge.dot}`}
+                        <StatusIcon
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
                         />
-                        {badge.label}
+                        {statusMeta.label}
                       </span>
                     </div>
 
@@ -417,7 +386,7 @@ export default function CandidateApplicationsPage() {
                       {app.company?.name || "Company"}
                     </p>
 
-                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                       {app.job?.location && app.job.location.length > 0 && (
                         <span className="flex items-center gap-1">
                           <MapPin className="h-3 w-3" />
@@ -452,7 +421,7 @@ export default function CandidateApplicationsPage() {
                       onClick={() => setSelectedCoverLetter(app)}
                       className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                     >
-                      <FileText className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
+                      <FileText className="text-primary h-3.5 w-3.5" />
                       Cover Letter
                     </button>
                   )}
@@ -472,7 +441,10 @@ export default function CandidateApplicationsPage() {
                   {!isTerminal && (
                     <button
                       type="button"
-                      onClick={() => setWithdrawingApp(app)}
+                      onClick={() => {
+                        setWithdrawError(null);
+                        setWithdrawingApp(app);
+                      }}
                       className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-rose-50 hover:text-rose-600 dark:border-slate-800 dark:text-slate-400 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"
                     >
                       <XCircle className="h-3.5 w-3.5" />
@@ -487,26 +459,30 @@ export default function CandidateApplicationsPage() {
       )}
 
       {/* Cover Letter Modal */}
-      {selectedCoverLetter && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
-        >
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <ModalDialog
+        isOpen={Boolean(selectedCoverLetter)}
+        onClose={() => setSelectedCoverLetter(null)}
+        labelledBy="candidate-cover-letter-title"
+      >
+        {selectedCoverLetter && (
+          <div className="p-6">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-cyan-600" />
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <FileText className="text-primary h-5 w-5" aria-hidden="true" />
+                <h2
+                  id="candidate-cover-letter-title"
+                  className="text-base font-bold text-slate-900 dark:text-white"
+                >
                   Cover Letter Submitted
-                </h3>
+                </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedCoverLetter(null)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                aria-label="Close cover letter"
+                className={`flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 ${FOCUS_RING_CLASS}`}
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -519,30 +495,37 @@ export default function CandidateApplicationsPage() {
             <div className="mt-6 flex justify-end">
               <button
                 type="button"
+                autoFocus
                 onClick={() => setSelectedCoverLetter(null)}
-                className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900"
+                className={`min-h-10 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 ${FOCUS_RING_CLASS}`}
               >
                 Close
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalDialog>
 
       {/* Withdraw Modal */}
-      {withdrawingApp && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
-        >
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <ModalDialog
+        isOpen={Boolean(withdrawingApp)}
+        onClose={() => {
+          if (!actionLoading) setWithdrawingApp(null);
+        }}
+        labelledBy="withdraw-application-title"
+        className="max-w-md"
+      >
+        {withdrawingApp && (
+          <div className="p-6">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400">
-              <XCircle className="h-6 w-6" />
+              <XCircle className="h-6 w-6" aria-hidden="true" />
             </div>
-            <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">
+            <h2
+              id="withdraw-application-title"
+              className="mt-4 text-lg font-bold text-slate-900 dark:text-white"
+            >
               Withdraw Application?
-            </h3>
+            </h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               Are you sure you want to withdraw your application for{" "}
               <strong className="text-slate-900 dark:text-white">
@@ -551,12 +534,21 @@ export default function CandidateApplicationsPage() {
               ? You will not be able to re-apply for this specific opening once
               withdrawn.
             </p>
+            {withdrawError && (
+              <p
+                role="alert"
+                className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300"
+              >
+                {withdrawError}
+              </p>
+            )}
             <div className="mt-6 flex justify-end gap-3">
               <button
                 type="button"
+                autoFocus
                 disabled={actionLoading}
                 onClick={() => setWithdrawingApp(null)}
-                className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className={`min-h-10 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 ${FOCUS_RING_CLASS}`}
               >
                 Cancel
               </button>
@@ -564,7 +556,7 @@ export default function CandidateApplicationsPage() {
                 type="button"
                 disabled={actionLoading}
                 onClick={confirmWithdraw}
-                className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500 disabled:opacity-60"
+                className={`inline-flex min-h-10 items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500 disabled:opacity-60 ${FOCUS_RING_CLASS}`}
               >
                 {actionLoading && (
                   <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -573,8 +565,8 @@ export default function CandidateApplicationsPage() {
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalDialog>
     </div>
   );
 }

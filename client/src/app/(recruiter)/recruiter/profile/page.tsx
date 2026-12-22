@@ -370,7 +370,7 @@ export default function RecruiterProfilePage() {
         {/* Page Top Header */}
         <header className="border-b border-slate-200/80 pb-8 dark:border-slate-800">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/20 bg-cyan-50/80 px-3 py-1 text-xs font-semibold text-cyan-700 backdrop-blur-xs dark:border-cyan-500/30 dark:bg-cyan-950/40 dark:text-cyan-300">
+            <span className="border-border bg-primary-container text-on-primary-container inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-semibold">
               <Sparkles className="h-3.5 w-3.5" /> Recruiter Settings
             </span>
           </div>
@@ -425,10 +425,10 @@ export default function RecruiterProfilePage() {
                     alt={profile.fullName}
                     width={80}
                     height={80}
-                    className="h-20 w-20 rounded-2xl object-cover shadow-md ring-4 ring-cyan-500/15"
+                    className="ring-border h-20 w-20 rounded-xl object-cover ring-2"
                   />
                 ) : (
-                  <span className="flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-600 to-cyan-700 text-xl font-bold text-white shadow-md ring-4 ring-cyan-500/15">
+                  <span className="bg-primary text-on-primary ring-border flex h-20 w-20 items-center justify-center rounded-xl text-xl font-semibold ring-2">
                     {recruiterInitials}
                   </span>
                 )}
@@ -439,15 +439,15 @@ export default function RecruiterProfilePage() {
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   {profile.title || "Talent Acquisition Specialist"}
                 </p>
-                <p className="mt-1 truncate text-xs text-slate-400 dark:text-slate-500">
+                <p className="text-muted mt-1 truncate text-xs">
                   {user?.email}
                 </p>
 
                 {/* Company & Role Tag */}
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
                   {company ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/20 bg-cyan-50/60 px-3 py-1 text-xs font-semibold text-cyan-800 dark:border-cyan-500/30 dark:bg-cyan-950/40 dark:text-cyan-300">
-                      <Building2 className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
+                    <span className="border-border bg-primary-container text-on-primary-container inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-semibold">
+                      <Building2 className="text-primary h-3.5 w-3.5" />
                       {company.name}
                     </span>
                   ) : (
@@ -469,20 +469,20 @@ export default function RecruiterProfilePage() {
                   <span className="font-semibold text-slate-700 dark:text-slate-300">
                     Workspace Setup
                   </span>
-                  <span className="font-bold text-cyan-600 dark:text-cyan-400">
+                  <span className="text-primary font-bold">
                     {completeness}%
                   </span>
                 </div>
-                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div className="bg-surface-subtle mt-2 h-2 w-full overflow-hidden rounded-full">
                   <div
                     style={{ width: `${completeness}%` }}
-                    className="h-full rounded-full bg-linear-to-r from-cyan-500 to-cyan-600 transition-all duration-500"
+                    className="bg-primary h-full rounded-full transition-all duration-500"
                   />
                 </div>
-                <p className="mt-2 text-[11px] leading-4 text-slate-400 dark:text-slate-500">
+                <p className="text-muted mt-2 text-[11px] leading-4">
                   {completeness === 100
                     ? "Your recruiter & company profiles are fully completed."
-                    : "Complete all fields and upload a company logo for verified credibility."}
+                    : "Complete all fields and upload a company logo for a complete company profile."}
                 </p>
               </div>
 
@@ -493,21 +493,21 @@ export default function RecruiterProfilePage() {
               >
                 <a
                   href="#personal"
-                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-cyan-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-cyan-400"
+                  className="text-muted hover:bg-primary-container hover:text-on-primary-container flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-semibold transition"
                 >
                   <UserRound className="h-4 w-4" />
                   Personal Information
                 </a>
                 <a
                   href="#company"
-                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-cyan-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-cyan-400"
+                  className="text-muted hover:bg-primary-container hover:text-on-primary-container flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-semibold transition"
                 >
                   <Building2 className="h-4 w-4" />
                   Company Details & Branding
                 </a>
                 <a
                   href="#account"
-                  className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-cyan-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-cyan-400"
+                  className="text-muted hover:bg-primary-container hover:text-on-primary-container flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-semibold transition"
                 >
                   <Shield className="h-4 w-4" />
                   Security & Account
@@ -522,11 +522,11 @@ export default function RecruiterProfilePage() {
             <section
               id="personal"
               tabIndex={-1}
-              className="scroll-mt-24 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 outline-none target:border-cyan-400 target:ring-2 target:ring-cyan-500/50 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/50 dark:border-slate-800 dark:bg-slate-900 dark:target:border-cyan-500 dark:target:ring-cyan-400/40 dark:focus:border-cyan-500 dark:focus:ring-cyan-400/40"
+              className="border-border bg-surface target:border-primary target:ring-primary/20 focus:border-primary focus:ring-primary/20 scroll-mt-24 rounded-xl border p-6 transition-all duration-300 outline-none target:ring-2 focus:ring-2"
             >
               <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-5 dark:border-slate-800">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 dark:bg-cyan-950/50 dark:text-cyan-300">
+                  <span className="border-border bg-primary-container text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border">
                     <UserRound className="h-5 w-5" />
                   </span>
                   <div>
@@ -573,7 +573,7 @@ export default function RecruiterProfilePage() {
                   type="button"
                   onClick={handleSaveProfile}
                   disabled={savingProfile || !isProfileDirty}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-linear-to-r from-cyan-600 to-cyan-700 px-5 text-sm font-semibold text-white shadow-xs shadow-cyan-600/20 transition hover:from-cyan-500 hover:to-cyan-600 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="bg-primary text-on-primary hover:bg-primary-hover inline-flex min-h-10 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {savingProfile ? (
                     <>
@@ -594,11 +594,11 @@ export default function RecruiterProfilePage() {
             <section
               id="company"
               tabIndex={-1}
-              className="scroll-mt-24 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 outline-none target:border-cyan-400 target:ring-2 target:ring-cyan-500/50 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/50 dark:border-slate-800 dark:bg-slate-900 dark:target:border-cyan-500 dark:target:ring-cyan-400/40 dark:focus:border-cyan-500 dark:focus:ring-cyan-400/40"
+              className="border-border bg-surface target:border-primary target:ring-primary/20 focus:border-primary focus:ring-primary/20 scroll-mt-24 rounded-xl border p-6 transition-all duration-300 outline-none target:ring-2 focus:ring-2"
             >
               <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-5 dark:border-slate-800">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 dark:bg-cyan-950/50 dark:text-cyan-300">
+                  <span className="border-border bg-primary-container text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border">
                     <Building2 className="h-5 w-5" />
                   </span>
                   <div>
@@ -638,7 +638,7 @@ export default function RecruiterProfilePage() {
                         className="h-16 w-16 rounded-2xl object-cover shadow-sm ring-2 ring-slate-200 dark:ring-slate-700"
                       />
                     ) : (
-                      <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-slate-400 shadow-sm ring-2 ring-slate-200 dark:bg-slate-800 dark:text-slate-500 dark:ring-slate-700">
+                      <span className="bg-surface-subtle text-muted ring-border flex h-16 w-16 items-center justify-center rounded-2xl ring-2">
                         <Building2 className="h-8 w-8" />
                       </span>
                     )}
@@ -725,7 +725,7 @@ export default function RecruiterProfilePage() {
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Company Size
                     <div className="relative mt-1.5">
-                      <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 dark:text-slate-500">
+                      <span className="text-muted pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
                         <Users className="h-4 w-4" />
                       </span>
                       <select
@@ -737,7 +737,7 @@ export default function RecruiterProfilePage() {
                           })
                         }
                         disabled={Boolean(company) && !canEditCompany}
-                        className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 disabled:bg-slate-100 disabled:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800"
+                        className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 disabled:bg-surface-subtle disabled:text-muted w-full rounded-lg border py-2.5 pr-4 pl-10 text-sm transition outline-none focus:ring-2"
                       >
                         <option value="">Select company size</option>
                         {COMPANY_SIZE_OPTIONS.map((size) => (
@@ -763,7 +763,7 @@ export default function RecruiterProfilePage() {
                     disabled={Boolean(company) && !canEditCompany}
                     rows={4}
                     placeholder="Provide a summary of your mission, culture, and what makes your team a great place to work..."
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 disabled:bg-slate-100 disabled:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800"
+                    className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 disabled:bg-surface-subtle disabled:text-muted mt-1.5 w-full rounded-lg border p-3 text-sm transition outline-none focus:ring-2"
                   />
                 </label>
 
@@ -774,7 +774,7 @@ export default function RecruiterProfilePage() {
                       disabled={
                         savingCompany || (!isCompanyDirty && Boolean(company))
                       }
-                      className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-linear-to-r from-cyan-600 to-cyan-700 px-5 text-sm font-semibold text-white shadow-xs shadow-cyan-600/20 transition hover:from-cyan-500 hover:to-cyan-600 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="bg-primary text-on-primary hover:bg-primary-hover inline-flex min-h-10 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {savingCompany ? (
                         <>
@@ -910,14 +910,14 @@ function FormField({
       <span className="flex items-center justify-between">
         {label}
         {required && (
-          <span className="text-[10px] text-cyan-600 dark:text-cyan-400">
+          <span className="text-secondary text-[10px] font-semibold">
             Required
           </span>
         )}
       </span>
       <div className="relative mt-1.5">
         {Icon && (
-          <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 dark:text-slate-500">
+          <span className="text-muted pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
             <Icon className="h-4 w-4" />
           </span>
         )}
@@ -928,7 +928,7 @@ function FormField({
           disabled={disabled}
           placeholder={placeholder}
           required={required}
-          className={`w-full rounded-xl border border-slate-300 bg-white py-2.5 pr-4 text-sm text-slate-900 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 disabled:bg-slate-100 disabled:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800 ${
+          className={`border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 disabled:bg-surface-subtle disabled:text-muted w-full rounded-lg border py-2.5 pr-4 text-sm transition outline-none focus:ring-2 ${
             Icon ? "pl-10" : "pl-3.5"
           }`}
         />

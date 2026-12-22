@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { JobCard } from "@/components/jobs/JobCard";
 import { STATUS_DETAILS } from "@/components/applications/statusMeta";
+import { PRIMARY_BUTTON_CLASS } from "@/components/ui/buttonStyles";
 import type { AuthUser } from "@/context/AuthContext";
 import { apiRequest } from "@/lib/apiClient";
 import { formatIndianDate, formatIndianNumber } from "@/lib/formatters";
@@ -155,7 +156,7 @@ export function LoggedInMemberHub({ user }: LoggedInMemberHubProps) {
           <button
             type="button"
             onClick={() => setReloadKey((value) => value + 1)}
-            className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-cyan-600 px-4 text-sm font-semibold text-white transition hover:bg-cyan-500"
+            className="bg-primary text-on-primary hover:bg-primary-hover mt-5 inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition"
           >
             <RefreshCw className="h-4 w-4" />
             Try again
@@ -190,7 +191,7 @@ function HomeHeader({
   return (
     <header className="flex flex-col gap-5 border-b border-slate-200/80 pb-7 sm:flex-row sm:items-end sm:justify-between dark:border-slate-800">
       <div>
-        <p className="text-xs font-bold tracking-wider text-cyan-600 uppercase dark:text-cyan-400">
+        <p className="text-primary text-xs font-semibold tracking-wider uppercase">
           {eyebrow}
         </p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
@@ -200,12 +201,9 @@ function HomeHeader({
           {description}
         </p>
       </div>
-      <Link
-        href={actionHref}
-        className="inline-flex h-11 w-fit items-center justify-center gap-2 rounded-xl bg-cyan-600 px-5 text-sm font-semibold text-white shadow-md shadow-cyan-600/20 transition hover:bg-cyan-500"
-      >
+      <Link href={actionHref} className={`w-fit ${PRIMARY_BUTTON_CLASS}`}>
         {actionLabel}
-        <ArrowRight className="h-4 w-4" />
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>
     </header>
   );
@@ -359,17 +357,17 @@ function RecruiterHome({
         </section>
 
         {!dashboard.hasCompany ? (
-          <div className="mt-9 rounded-2xl border border-cyan-200 bg-cyan-50 p-7 dark:border-cyan-900/50 dark:bg-cyan-950/30">
-            <Building2 className="h-7 w-7 text-cyan-700 dark:text-cyan-400" />
-            <h2 className="mt-3 text-xl font-bold text-slate-950 dark:text-white">
+          <div className="border-border bg-primary-container/50 mt-9 rounded-xl border p-7">
+            <Building2 className="text-primary h-7 w-7" />
+            <h2 className="text-foreground mt-3 text-xl font-semibold">
               Set up your company profile
             </h2>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            <p className="text-muted mt-2 text-sm">
               Create or join a company before publishing your first opportunity.
             </p>
             <Link
               href="/recruiter/profile"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 hover:underline dark:text-cyan-400"
+              className="text-primary decoration-primary/40 hover:decoration-primary mt-5 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4"
             >
               Open company profile <ArrowRight className="h-4 w-4" />
             </Link>
@@ -393,7 +391,7 @@ function RecruiterHome({
                         <div>
                           <Link
                             href={`/recruiter/jobs/${job._id}/applications`}
-                            className="font-bold text-slate-950 hover:text-cyan-700 dark:text-white dark:hover:text-cyan-400"
+                            className="text-foreground hover:text-primary font-semibold underline-offset-4 hover:underline"
                           >
                             {job.title}
                           </Link>
@@ -498,15 +496,15 @@ function StatCard({
 }) {
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 dark:bg-cyan-950/50 dark:text-cyan-400">
+      <div className="border-border bg-primary-container text-primary flex h-10 w-10 items-center justify-center rounded-lg border">
         <Icon className="h-5 w-5" />
       </div>
       <p className="mt-4 text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">
         {typeof value === "number" ? formatIndianNumber(value) : value}
       </p>
-      <h2 className="mt-1 text-sm font-bold text-slate-900 dark:text-slate-100">
+      <p className="mt-1 text-sm font-bold text-slate-900 dark:text-slate-100">
         {label}
-      </h2>
+      </p>
       <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
         {detail}
       </p>
@@ -530,7 +528,7 @@ function SectionHeading({
       </h2>
       <Link
         href={href}
-        className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-700 hover:underline dark:text-cyan-400"
+        className="text-primary inline-flex items-center gap-1 text-xs font-semibold underline-offset-4 hover:underline"
       >
         {linkLabel}
         <ArrowRight className="h-3.5 w-3.5" />
@@ -563,7 +561,7 @@ function RecentApplications({
           >
             <Link
               href={href}
-              className="text-sm font-bold text-slate-950 hover:text-cyan-700 dark:text-white dark:hover:text-cyan-400"
+              className="text-foreground hover:text-primary text-sm font-semibold underline-offset-4 hover:underline"
             >
               {application.jobTitle ?? "Job no longer available"}
             </Link>

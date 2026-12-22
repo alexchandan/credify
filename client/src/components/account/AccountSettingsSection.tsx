@@ -1,8 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, ShieldAlert } from "lucide-react";
+import {
+  FOCUS_RING_CLASS,
+  INPUT_CONTROL_CLASS,
+} from "@/components/ui/buttonStyles";
 import { useAuth } from "@/context/AuthContext";
 import { getErrorMessage } from "@/lib/formErrors";
 
@@ -31,6 +35,8 @@ export function AccountSettingsSection() {
 
 function ChangePasswordForm() {
   const { changePassword } = useAuth();
+  const currentPasswordId = useId();
+  const newPasswordId = useId();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [showPasswords, setShowPasswords] = useState(false);
@@ -61,35 +67,48 @@ function ChangePasswordForm() {
         Change Password
       </h3>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <input
-          type={showPasswords ? "text" : "password"}
-          value={currentPassword}
-          onChange={(event) => setCurrentPassword(event.target.value)}
-          placeholder="Current password"
-          required
-          className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-orange-500 focus:outline-none dark:border-slate-700"
-        />
-        <div className="relative">
+        <div>
+          <label htmlFor={currentPasswordId} className="sr-only">
+            Current password
+          </label>
           <input
+            id={currentPasswordId}
+            type={showPasswords ? "text" : "password"}
+            value={currentPassword}
+            onChange={(event) => setCurrentPassword(event.target.value)}
+            placeholder="Current password"
+            autoComplete="current-password"
+            required
+            className={INPUT_CONTROL_CLASS}
+          />
+        </div>
+        <div className="relative">
+          <label htmlFor={newPasswordId} className="sr-only">
+            New password
+          </label>
+          <input
+            id={newPasswordId}
             type={showPasswords ? "text" : "password"}
             value={newPassword}
             onChange={(event) => setNewPassword(event.target.value)}
             placeholder="New password (8–15 characters)"
+            autoComplete="new-password"
             required
             minLength={8}
             maxLength={15}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-10 text-sm focus:border-orange-500 focus:outline-none dark:border-slate-700"
+            className={`${INPUT_CONTROL_CLASS} pr-11`}
           />
           <button
             type="button"
             onClick={() => setShowPasswords((visible) => !visible)}
             aria-label={showPasswords ? "Hide passwords" : "Show passwords"}
-            className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-400"
+            aria-pressed={showPasswords}
+            className={`absolute top-1/2 right-1 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white ${FOCUS_RING_CLASS}`}
           >
             {showPasswords ? (
-              <EyeOff className="h-4 w-4" />
+              <EyeOff className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <Eye className="h-4 w-4" />
+              <Eye className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -116,6 +135,7 @@ function ChangePasswordForm() {
 function DeleteAccountForm() {
   const { deleteAccount } = useAuth();
   const router = useRouter();
+  const deletePasswordId = useId();
   const [password, setPassword] = useState("");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -164,12 +184,17 @@ function DeleteAccountForm() {
               deleted.
             </p>
           </div>
+          <label htmlFor={deletePasswordId} className="sr-only">
+            Current password to confirm deletion
+          </label>
           <input
+            id={deletePasswordId}
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Enter your current password"
-            className="mt-2 w-full rounded-lg border border-red-300 px-3 py-2.5 text-sm focus:outline-none dark:border-red-700 dark:bg-slate-900"
+            autoComplete="current-password"
+            className="mt-2 w-full rounded-lg border border-red-300 bg-white px-3 py-2.5 text-sm text-slate-950 transition placeholder:text-slate-500 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/25 focus:outline-none dark:border-red-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-400"
           />
           {error && (
             <p className="mt-2 text-sm text-red-700 dark:text-red-300">

@@ -15,7 +15,7 @@ export const STATUS_DETAILS: Record<
   applied: {
     label: "Applied",
     className:
-      "bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300",
+      "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200",
     icon: CircleDot,
   },
   under_review: {
@@ -27,7 +27,7 @@ export const STATUS_DETAILS: Record<
   shortlisted: {
     label: "Shortlisted",
     className:
-      "bg-cyan-50 text-cyan-800 dark:bg-cyan-950/50 dark:text-cyan-300",
+      "bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300",
     icon: Sparkles,
   },
   rejected: {

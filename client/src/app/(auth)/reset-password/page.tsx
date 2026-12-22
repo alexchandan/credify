@@ -5,6 +5,11 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import { AuthShell } from "@/components/auth/AuthShell";
+import {
+  FOCUS_RING_CLASS,
+  INPUT_CONTROL_CLASS,
+  PRIMARY_BUTTON_CLASS,
+} from "@/components/ui/buttonStyles";
 import { API_BASE_URL as API_BASE } from "@/lib/apiBaseUrl";
 
 function ResetPasswordInner() {
@@ -75,10 +80,7 @@ function ResetPasswordInner() {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-200/80 bg-emerald-50 text-emerald-600 shadow-sm dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-400">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
-          <Link
-            href="/login"
-            className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-linear-to-r from-indigo-600 via-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 active:scale-[0.99]"
-          >
+          <Link href="/login" className={`mt-6 w-full ${PRIMARY_BUTTON_CLASS}`}>
             Go to sign in
           </Link>
         </div>
@@ -131,7 +133,7 @@ function ResetPasswordInner() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-linear-to-r from-indigo-600 via-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+          className={PRIMARY_BUTTON_CLASS}
         >
           {isSubmitting ? "Resetting..." : "Reset password"}
         </button>
@@ -139,7 +141,7 @@ function ResetPasswordInner() {
 
       <Link
         href="/login"
-        className="group mt-6 flex items-center justify-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 hover:underline dark:text-indigo-400 dark:hover:text-indigo-300"
+        className="group text-primary decoration-primary/40 hover:decoration-primary mt-6 flex items-center justify-center gap-1.5 text-sm font-semibold underline underline-offset-4"
       >
         <ArrowLeft
           className="h-4 w-4 transition-transform group-hover:-translate-x-0.5"
@@ -193,14 +195,14 @@ function PasswordField({
           maxLength={15}
           autoFocus={autoFocus}
           aria-describedby={describedBy}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-11 text-sm text-slate-950 transition outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:text-white dark:focus:ring-indigo-900/50"
+          className={`${INPUT_CONTROL_CLASS} pr-11`}
         />
         <button
           type="button"
           onClick={onToggle}
           aria-label={`${showPassword ? "Hide" : "Show"} ${label.toLowerCase()}`}
           aria-pressed={showPassword}
-          className="absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+          className={`absolute top-1/2 right-1 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white ${FOCUS_RING_CLASS}`}
         >
           {showPassword ? (
             <EyeOff className="h-4 w-4" aria-hidden="true" />

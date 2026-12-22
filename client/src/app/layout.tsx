@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
@@ -17,17 +17,26 @@ const themeScript = [
   '  : window.matchMedia("(prefers-color-scheme: dark)").matches;',
   'document.documentElement.classList.toggle("dark", isDark);',
   'document.documentElement.style.colorScheme = isDark ? "dark" : "light";',
+  "const themeMeta = document.querySelector('meta[name=\"theme-color\"]');",
+  'if (themeMeta) themeMeta.setAttribute("content", isDark ? "#191D17" : "#F6F5EF");',
   "} catch {}",
   "})();",
 ].join("");
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F5EF" },
+    { media: "(prefers-color-scheme: dark)", color: "#191D17" },
+  ],
+};
+
 export const metadata: Metadata = {
   title: {
-    default: "Credify | Find verified opportunities",
+    default: "Credify | Recruitment & job discovery",
     template: "%s | Credify",
   },
   description:
-    "Discover verified jobs, manage applications, and connect with growing companies on Credify.",
+    "Discover published opportunities, review company profiles, and manage applications on Credify.",
 };
 
 export default async function RootLayout({
@@ -45,33 +54,7 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="relative min-h-full bg-white text-slate-950 selection:bg-cyan-400/40 selection:text-slate-950 dark:bg-slate-950 dark:text-[#f1f8fa]">
-        {/* Ambient Top Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed top-0 left-1/2 -z-10 h-125 w-200 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-100 transition-opacity duration-500 dark:opacity-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(6, 182, 212, 0.06) 0%, rgba(6, 182, 212, 0) 70%)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed top-0 left-1/2 -z-10 h-125 w-200 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-500 dark:opacity-100"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(34, 211, 238, 0.13) 0%, rgba(34, 211, 238, 0) 70%)",
-          }}
-        />
-        {/* Ambient Bottom Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed right-0 bottom-0 -z-10 h-150 w-150 rounded-full opacity-0 transition-opacity duration-500 dark:opacity-100"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(52, 211, 153, 0.06) 0%, rgba(52, 211, 153, 0) 70%)",
-          }}
-        />
+      <body className="bg-background text-foreground relative min-h-full">
         <TopProgressBar />
         <AuthProvider initialUser={initialUser}>{children}</AuthProvider>
       </body>

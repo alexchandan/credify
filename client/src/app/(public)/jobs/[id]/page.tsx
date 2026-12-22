@@ -17,6 +17,10 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { apiRequest, ApiError } from "@/lib/apiClient";
 import { getErrorMessage } from "@/lib/formErrors";
+import {
+  FOCUS_RING_CLASS,
+  PRIMARY_BUTTON_CLASS,
+} from "@/components/ui/buttonStyles";
 import JobDetailSkeleton from "@/components/ui/skeletons/JobDetailSkeleton";
 import { formatJobLabel, formatSalary } from "@/lib/jobData";
 import type { CompanySummary, Job } from "@/types/job";
@@ -102,7 +106,7 @@ export default function JobDetailPage() {
         </p>
         <Link
           href="/jobs"
-          className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300"
+          className={`text-primary decoration-primary/40 hover:decoration-primary mt-6 inline-flex items-center gap-2 rounded text-sm font-semibold underline underline-offset-4 ${FOCUS_RING_CLASS}`}
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to jobs
@@ -120,7 +124,7 @@ export default function JobDetailPage() {
       <div className="mx-auto max-w-5xl">
         <Link
           href="/jobs"
-          className="group inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-400"
+          className={`group text-muted hover:text-primary inline-flex items-center gap-2 rounded text-sm font-semibold ${FOCUS_RING_CLASS}`}
         >
           <ArrowLeft
             className="h-4 w-4 transition-transform group-hover:-translate-x-0.5"
@@ -132,11 +136,11 @@ export default function JobDetailPage() {
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <article className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 dark:border-white/10 dark:bg-slate-900">
             <div className="flex items-start gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-200/80 bg-cyan-50/90 text-cyan-700 shadow-xs dark:border-cyan-900/40 dark:bg-cyan-950/50 dark:text-cyan-400">
+              <span className="border-border bg-primary-container text-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border">
                 <Building2 className="h-6 w-6" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-cyan-700 dark:text-cyan-400">
+                <p className="text-primary text-sm font-semibold">
                   {company?.name ?? "Company unavailable"}
                 </p>
                 <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
@@ -152,34 +156,25 @@ export default function JobDetailPage() {
 
             <dl className="mt-7 grid gap-3 border-y border-slate-100 py-5 text-sm text-slate-600 sm:grid-cols-2 dark:border-slate-800 dark:text-slate-300">
               <div className="flex items-center gap-2">
-                <MapPin
-                  className="h-4 w-4 text-slate-400 dark:text-slate-500"
-                  aria-hidden="true"
-                />
+                <MapPin className="text-muted h-4 w-4" aria-hidden="true" />
                 <dt className="sr-only">Location</dt>
                 <dd>{location}</dd>
               </div>
               <div className="flex items-center gap-2">
                 <BriefcaseBusiness
-                  className="h-4 w-4 text-slate-400 dark:text-slate-500"
+                  className="text-muted h-4 w-4"
                   aria-hidden="true"
                 />
                 <dt className="sr-only">Employment type</dt>
                 <dd>{formatJobLabel(job.employmentType)}</dd>
               </div>
               <div className="flex items-center gap-2">
-                <Clock3
-                  className="h-4 w-4 text-slate-400 dark:text-slate-500"
-                  aria-hidden="true"
-                />
+                <Clock3 className="text-muted h-4 w-4" aria-hidden="true" />
                 <dt className="sr-only">Experience level</dt>
                 <dd>{formatJobLabel(job.experienceLevel)} level</dd>
               </div>
               <div className="flex items-center gap-2">
-                <Wallet
-                  className="h-4 w-4 text-slate-400 dark:text-slate-500"
-                  aria-hidden="true"
-                />
+                <Wallet className="text-muted h-4 w-4" aria-hidden="true" />
                 <dt className="sr-only">Salary</dt>
                 <dd>{formatSalary(job)}</dd>
               </div>
@@ -230,9 +225,9 @@ export default function JobDetailPage() {
                     className="h-5 w-5 text-emerald-600 dark:text-emerald-400"
                     aria-hidden="true"
                   />
-                  <h4 className="font-bold text-slate-900 dark:text-white">
+                  <h3 className="font-bold text-slate-900 dark:text-white">
                     Application Submitted!
-                  </h4>
+                  </h3>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                   A confirmation email has been sent to your email address. The
@@ -256,7 +251,7 @@ export default function JobDetailPage() {
                 </p>
                 <Link
                   href={`/login?next=${encodeURIComponent(`/jobs/${job._id}`)}`}
-                  className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-lg bg-linear-to-r from-cyan-500 via-cyan-500 to-cyan-600 px-4 text-sm font-semibold text-slate-950 shadow-md shadow-cyan-500/25 transition hover:from-cyan-400 hover:to-cyan-500 hover:shadow-lg active:scale-[0.99]"
+                  className={`mt-4 w-full ${PRIMARY_BUTTON_CLASS}`}
                 >
                   Sign in to apply
                 </Link>
@@ -274,7 +269,7 @@ export default function JobDetailPage() {
                   >
                     Cover Letter (Optional)
                   </label>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-xs text-slate-600 dark:text-slate-400">
                     {coverLetter.length}/3000
                   </span>
                 </div>
@@ -285,7 +280,7 @@ export default function JobDetailPage() {
                   maxLength={3000}
                   rows={5}
                   placeholder="Share a brief introduction or highlight why your experience aligns with this position..."
-                  className="mt-1.5 w-full resize-y rounded-xl border border-slate-300 p-3 text-xs leading-relaxed text-slate-900 transition outline-none placeholder:text-slate-400 focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-cyan-500/30"
+                  className="border-border-strong bg-surface text-foreground placeholder:text-muted focus:border-primary focus:ring-primary/20 mt-1.5 w-full resize-y rounded-lg border p-3 text-xs leading-relaxed transition outline-none focus:ring-2"
                 />
                 {applicationError && (
                   <div
@@ -296,7 +291,7 @@ export default function JobDetailPage() {
                     {needsResume && (
                       <Link
                         href="/candidate/profile"
-                        className="mt-1.5 inline-flex items-center gap-1 font-bold text-cyan-700 underline hover:no-underline dark:text-cyan-400"
+                        className="text-primary mt-1.5 inline-flex items-center gap-1 font-semibold underline hover:no-underline"
                       >
                         Upload your resume to your profile &rarr;
                       </Link>
@@ -307,7 +302,7 @@ export default function JobDetailPage() {
                   type="button"
                   onClick={apply}
                   disabled={isApplying}
-                  className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-cyan-600 via-cyan-600 to-cyan-700 px-4 text-sm font-semibold text-white shadow-md shadow-cyan-600/20 transition hover:from-cyan-500 hover:to-cyan-600 hover:shadow-lg active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 dark:from-cyan-500 dark:via-cyan-500 dark:to-cyan-600 dark:text-slate-950 dark:shadow-cyan-500/25 dark:hover:from-cyan-400 dark:hover:to-cyan-500"
+                  className={`mt-4 w-full ${PRIMARY_BUTTON_CLASS}`}
                 >
                   {isApplying ? (
                     <>

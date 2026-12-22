@@ -12,6 +12,11 @@ import {
   Users,
 } from "lucide-react";
 import { JobCard } from "@/components/jobs/JobCard";
+import {
+  FOCUS_RING_CLASS,
+  PRIMARY_BUTTON_COMPACT_CLASS,
+  SECONDARY_BUTTON_CLASS,
+} from "@/components/ui/buttonStyles";
 import { apiRequest } from "@/lib/apiClient";
 import { formatIndianNumber } from "@/lib/formatters";
 import { getErrorMessage } from "@/lib/formErrors";
@@ -95,7 +100,7 @@ export function PublicCompanyProfile({ companyId }: PublicCompanyProfileProps) {
                 setIsLoading(true);
                 setReloadKey((value) => value + 1);
               }}
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-cyan-600 px-4 text-sm font-semibold text-white hover:bg-cyan-500"
+              className={PRIMARY_BUTTON_COMPACT_CLASS}
             >
               <RefreshCw className="h-4 w-4" /> Try again
             </button>
@@ -110,7 +115,7 @@ export function PublicCompanyProfile({ companyId }: PublicCompanyProfileProps) {
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         <Link
           href="/jobs"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 hover:underline dark:text-cyan-400"
+          className={`text-primary inline-flex items-center gap-2 rounded text-sm font-semibold hover:underline ${FOCUS_RING_CLASS}`}
         >
           <ArrowLeft className="h-4 w-4" /> Back to jobs
         </Link>
@@ -126,13 +131,13 @@ export function PublicCompanyProfile({ companyId }: PublicCompanyProfileProps) {
                 className="h-22 w-22 rounded-2xl border border-slate-200 object-cover dark:border-slate-700"
               />
             ) : (
-              <span className="flex h-22 w-22 shrink-0 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-400">
+              <span className="border-border bg-primary-container text-primary flex h-22 w-22 shrink-0 items-center justify-center rounded-xl border">
                 <Building2 className="h-10 w-10" />
               </span>
             )}
 
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold tracking-wider text-cyan-600 uppercase dark:text-cyan-400">
+              <p className="text-primary text-xs font-semibold tracking-wider uppercase">
                 Company profile
               </p>
               <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
@@ -154,7 +159,7 @@ export function PublicCompanyProfile({ companyId }: PublicCompanyProfileProps) {
                 href={company.websiteUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-slate-700 transition hover:border-cyan-300 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-200 dark:hover:border-cyan-700 dark:hover:text-cyan-400"
+                className={SECONDARY_BUTTON_CLASS}
               >
                 Visit website <ExternalLink className="h-4 w-4" />
               </a>
@@ -171,7 +176,7 @@ export function PublicCompanyProfile({ companyId }: PublicCompanyProfileProps) {
         <section className="mt-10" aria-labelledby="company-open-jobs">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold tracking-wider text-cyan-600 uppercase dark:text-cyan-400">
+              <p className="text-primary text-xs font-semibold tracking-wider uppercase">
                 Live opportunities
               </p>
               <h2

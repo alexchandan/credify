@@ -27,6 +27,12 @@ import {
 import { apiRequest, ApiError } from "@/lib/apiClient";
 import { getErrorMessage } from "@/lib/formErrors";
 import { AccountSettingsSection } from "@/components/account/AccountSettingsSection";
+import {
+  FOCUS_RING_CLASS,
+  INPUT_CONTROL_CLASS,
+  PRIMARY_BUTTON_CLASS,
+  PRIMARY_BUTTON_COMPACT_CLASS,
+} from "@/components/ui/buttonStyles";
 import { useAuth } from "@/context/AuthContext";
 import CandidateProfileSkeleton from "@/components/ui/skeletons/CandidateProfileSkeleton";
 import {
@@ -355,9 +361,9 @@ export default function CandidateProfilePage() {
 
   return (
     <div className="flex flex-1 flex-col bg-slate-50/70 dark:bg-slate-950">
-      <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 pb-28 sm:px-6">
+      <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 pb-28 sm:px-6 lg:px-8">
         <div className="border-b border-slate-200/80 pb-6 dark:border-slate-800">
-          <p className="text-xs font-bold tracking-wider text-cyan-500 uppercase dark:text-cyan-400">
+          <p className="text-primary text-xs font-semibold tracking-wider uppercase">
             Candidate profile
           </p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
@@ -379,10 +385,10 @@ export default function CandidateProfilePage() {
                     alt={`${profile.fullName}'s profile photo`}
                     fill
                     sizes="112px"
-                    className="rounded-full object-cover ring-4 ring-indigo-100 dark:ring-indigo-950/60"
+                    className="ring-border rounded-full object-cover ring-2"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center rounded-full bg-linear-to-br from-indigo-600 to-violet-600 text-3xl font-bold text-white shadow-md ring-4 ring-indigo-100 dark:ring-indigo-950/60">
+                  <div className="bg-primary text-on-primary ring-border flex h-full w-full items-center justify-center rounded-full text-3xl font-semibold ring-2">
                     {profile.fullName[0]?.toUpperCase() ?? "U"}
                   </div>
                 )}
@@ -392,7 +398,7 @@ export default function CandidateProfilePage() {
                   disabled={isUploadingAvatar || isRemovingAvatar}
                   title="Change profile photo"
                   aria-label="Change profile photo"
-                  className="absolute right-0 bottom-0 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-indigo-600 text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-50 dark:border-slate-950"
+                  className={`border-surface bg-primary text-on-primary hover:bg-primary-hover absolute right-0 bottom-0 flex h-10 w-10 items-center justify-center rounded-full border-2 transition disabled:opacity-50 ${FOCUS_RING_CLASS}`}
                 >
                   {isUploadingAvatar ? (
                     <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -412,7 +418,7 @@ export default function CandidateProfilePage() {
                   type="button"
                   onClick={() => avatarInputRef.current?.click()}
                   disabled={isUploadingAvatar || isRemovingAvatar}
-                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:border-indigo-600 dark:hover:text-indigo-400"
+                  className={`border-border-strong text-foreground hover:border-primary hover:bg-primary-container hover:text-on-primary-container inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-xs font-semibold transition disabled:opacity-50 ${FOCUS_RING_CLASS}`}
                 >
                   <Upload className="h-3.5 w-3.5" />
                   {profile.avatarUrl ? "Replace" : "Upload"}
@@ -424,7 +430,7 @@ export default function CandidateProfilePage() {
                     disabled={isUploadingAvatar || isRemovingAvatar}
                     title="Remove profile photo"
                     aria-label="Remove profile photo"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 disabled:opacity-50 dark:border-rose-900/50 dark:text-rose-400 dark:hover:bg-rose-950/40"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 disabled:opacity-50 dark:border-rose-900/50 dark:text-rose-400 dark:hover:bg-rose-950/40"
                   >
                     {isRemovingAvatar ? (
                       <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -441,7 +447,7 @@ export default function CandidateProfilePage() {
                 onChange={handleAvatarUpload}
                 className="hidden"
               />
-              <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
+              <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
                 JPEG, PNG, or WebP. Maximum 3 MB.
               </p>
             </section>
@@ -451,21 +457,19 @@ export default function CandidateProfilePage() {
                 <span className="font-semibold text-slate-900 dark:text-slate-100">
                   Profile strength
                 </span>
-                <span className="font-bold text-indigo-600 dark:text-indigo-400">
-                  {strength}%
-                </span>
+                <span className="text-primary font-bold">{strength}%</span>
               </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div className="bg-surface-subtle mt-3 h-2 overflow-hidden rounded-full">
                 <div
-                  className="h-full rounded-full bg-linear-to-r from-indigo-600 to-violet-600 transition-all"
+                  className="bg-primary h-full rounded-full transition-all"
                   style={{ width: `${strength}%` }}
                 />
               </div>
-              <p className="mt-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+              <p className="mt-2 text-xs font-medium text-slate-700 dark:text-slate-300">
                 {strengthLabel(strength)}
               </p>
               {strength < 100 && (
-                <p className="mt-1 text-xs leading-5 text-slate-400 dark:text-slate-500">
+                <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
                   Complete the missing sections to improve recruiter visibility.
                 </p>
               )}
@@ -486,7 +490,7 @@ export default function CandidateProfilePage() {
                 <a
                   key={href}
                   href={href}
-                  className="text-slate-500 transition hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
+                  className={`text-muted hover:text-primary rounded transition ${FOCUS_RING_CLASS}`}
                 >
                   {label}
                 </a>
@@ -533,7 +537,7 @@ export default function CandidateProfilePage() {
                         availability: e.target.value as Availability,
                       })
                     }
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 focus:border-orange-500 focus:outline-none dark:border-slate-700 dark:text-slate-100"
+                    className={`mt-1 ${INPUT_CONTROL_CLASS}`}
                   >
                     {AVAILABILITY_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -561,7 +565,7 @@ export default function CandidateProfilePage() {
                   disabled
                   className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
                 />
-                <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   Your email is tied to your account and can&apos;t be changed
                   here.
                 </p>
@@ -581,7 +585,7 @@ export default function CandidateProfilePage() {
               {profile.resumeUrl ? (
                 <div className="flex flex-col gap-4 rounded-xl border border-slate-200/90 bg-slate-50/80 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900/80">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-indigo-100/80 bg-indigo-50 text-indigo-600 shadow-sm dark:border-indigo-900/40 dark:bg-indigo-950/50 dark:text-indigo-400">
+                    <span className="border-border bg-primary-container text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border">
                       <FileText className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
@@ -589,11 +593,11 @@ export default function CandidateProfilePage() {
                         href={profile.resumeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="truncate text-sm font-semibold text-slate-900 hover:text-indigo-600 hover:underline dark:text-slate-100 dark:hover:text-indigo-400"
+                        className="text-foreground hover:text-primary truncate text-sm font-semibold underline-offset-4 hover:underline"
                       >
                         Candidate resume.pdf
                       </a>
-                      <p className="text-xs text-slate-400 dark:text-slate-500">
+                      <p className="text-xs text-slate-600 dark:text-slate-400">
                         {profile.resumeUploadedAt
                           ? `Uploaded on ${new Date(profile.resumeUploadedAt).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}`
                           : "Upload date unavailable"}
@@ -607,7 +611,7 @@ export default function CandidateProfilePage() {
                       rel="noopener noreferrer"
                       title="Open current resume"
                       aria-label="Open current resume"
-                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-indigo-600 dark:hover:text-indigo-400"
+                      className={`border-border-strong text-foreground hover:border-primary hover:bg-primary-container hover:text-on-primary-container flex h-10 w-10 items-center justify-center rounded-lg border transition ${FOCUS_RING_CLASS}`}
                     >
                       <ExternalLink className="h-4 w-4" />
                     </a>
@@ -615,7 +619,7 @@ export default function CandidateProfilePage() {
                       type="button"
                       onClick={() => resumeInputRef.current?.click()}
                       disabled={isUploadingResume || isRemovingResume}
-                      className="inline-flex h-9 items-center gap-2 rounded-lg bg-linear-to-r from-indigo-600 to-indigo-700 px-3 text-xs font-semibold text-white shadow-sm shadow-indigo-500/20 transition hover:from-indigo-500 hover:to-indigo-600 disabled:opacity-50"
+                      className={PRIMARY_BUTTON_COMPACT_CLASS}
                     >
                       {isUploadingResume ? (
                         <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
@@ -630,7 +634,7 @@ export default function CandidateProfilePage() {
                       disabled={isUploadingResume || isRemovingResume}
                       title="Remove resume"
                       aria-label="Remove resume"
-                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 disabled:opacity-50 dark:border-rose-900/50 dark:text-rose-400 dark:hover:bg-rose-950/40"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 disabled:opacity-50 dark:border-rose-900/50 dark:text-rose-400 dark:hover:bg-rose-950/40"
                     >
                       {isRemovingResume ? (
                         <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -655,7 +659,7 @@ export default function CandidateProfilePage() {
                     type="button"
                     onClick={() => resumeInputRef.current?.click()}
                     disabled={isUploadingResume}
-                    className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-linear-to-r from-indigo-600 to-indigo-700 px-4 text-xs font-semibold text-white shadow-sm shadow-indigo-500/20 transition hover:from-indigo-500 hover:to-indigo-600 active:scale-[0.99] disabled:opacity-50"
+                    className={`shrink-0 ${PRIMARY_BUTTON_COMPACT_CLASS}`}
                   >
                     {isUploadingResume ? (
                       <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -955,8 +959,8 @@ export default function CandidateProfilePage() {
       </div>
 
       {/* --- Sticky Save Bar --- */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 sm:justify-end">
+      <div className="border-border bg-surface fixed inset-x-0 bottom-0 z-30 border-t px-4 py-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:justify-end">
           <div className="min-w-0" aria-live="polite">
             {notice ? (
               <span
@@ -974,7 +978,7 @@ export default function CandidateProfilePage() {
                 Unsaved changes
               </span>
             ) : (
-              <span className="hidden text-sm text-slate-400 sm:inline dark:text-slate-500">
+              <span className="text-muted hidden text-sm sm:inline">
                 All changes saved
               </span>
             )}
@@ -996,7 +1000,7 @@ export default function CandidateProfilePage() {
             type="button"
             onClick={handleSave}
             disabled={isSaving || !isDirty}
-            className="flex h-10 shrink-0 items-center gap-2 rounded-lg bg-linear-to-r from-indigo-600 via-indigo-600 to-violet-600 px-5 text-sm font-semibold text-white shadow-md shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 hover:shadow-lg active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+            className={`shrink-0 ${PRIMARY_BUTTON_CLASS}`}
           >
             {isSaving ? (
               <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -1030,13 +1034,10 @@ function Card({
     <section
       id={id}
       tabIndex={-1}
-      className="mb-4 scroll-mt-24 rounded-xl border border-slate-200/90 bg-white p-5 shadow-sm transition-all duration-300 outline-none target:border-indigo-400 target:ring-2 target:ring-indigo-500/50 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/50 dark:border-white/10 dark:bg-slate-900 dark:target:border-indigo-500 dark:target:ring-indigo-400/40 dark:focus:border-indigo-500 dark:focus:ring-indigo-400/40"
+      className="border-border bg-surface target:border-primary target:ring-primary/20 focus:border-primary focus:ring-primary/20 mb-4 scroll-mt-24 rounded-xl border p-5 transition-all duration-300 outline-none target:ring-2 focus:ring-2"
     >
-      <div className="mb-4 flex items-center gap-2.5 border-b border-slate-100 pb-3 dark:border-slate-800">
-        <Icon
-          className="h-4 w-4 text-indigo-600 dark:text-indigo-400"
-          strokeWidth={2}
-        />
+      <div className="border-border mb-4 flex items-center gap-2.5 border-b pb-3">
+        <Icon className="text-primary h-4 w-4" strokeWidth={2} />
         <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
           {title}
         </h2>
@@ -1071,7 +1072,7 @@ function TextField({
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 transition outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:text-slate-100 dark:focus:ring-indigo-900/50"
+        className={`mt-1.5 ${INPUT_CONTROL_CLASS}`}
       />
     </div>
   );
@@ -1091,7 +1092,7 @@ function TextAreaField({
     <div>
       <label
         htmlFor={id}
-        className="block text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400"
+        className="block text-xs font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-400"
       >
         {label}
       </label>
@@ -1100,7 +1101,7 @@ function TextAreaField({
         value={value}
         rows={4}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-1.5 w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 transition outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:text-slate-100 dark:focus:ring-indigo-900/50"
+        className={`mt-1.5 resize-y ${INPUT_CONTROL_CLASS}`}
       />
     </div>
   );
@@ -1120,7 +1121,7 @@ function DateField({
     <div>
       <label
         htmlFor={id}
-        className="block text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400"
+        className="block text-xs font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-400"
       >
         {label}
       </label>
@@ -1129,7 +1130,7 @@ function DateField({
         type="date"
         value={value ? value.slice(0, 10) : ""}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-900 transition outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:text-slate-100 dark:focus:ring-indigo-900/50"
+        className={`mt-1.5 ${INPUT_CONTROL_CLASS}`}
       />
     </div>
   );
@@ -1143,6 +1144,7 @@ function SkillsEditor({
   onChange: (skills: string[]) => void;
 }) {
   const [input, setInput] = useState("");
+  const skillInputId = useId();
 
   function addSkill() {
     const trimmed = input.trim().toLowerCase();
@@ -1158,7 +1160,7 @@ function SkillsEditor({
         {skills.map((skill) => (
           <span
             key={skill}
-            className="flex items-center gap-1.5 rounded-lg border border-indigo-100/80 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 dark:border-indigo-900/40 dark:bg-indigo-950/50 dark:text-indigo-300"
+            className="border-border bg-primary-container text-on-primary-container flex items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-medium"
           >
             {skill}
             <button
@@ -1166,20 +1168,24 @@ function SkillsEditor({
               onClick={() => onChange(skills.filter((s) => s !== skill))}
               aria-label={`Remove ${skill}`}
               title={`Remove ${skill}`}
-              className="text-indigo-400 transition hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-200"
+              className="text-on-primary-container/75 hover:text-on-primary-container rounded transition"
             >
-              <X className="h-3 w-3" />
+              <X className="h-3.5 w-3.5" />
             </button>
           </span>
         ))}
         {skills.length === 0 && (
-          <span className="text-sm text-slate-400 dark:text-slate-500">
+          <span className="text-sm text-slate-600 dark:text-slate-400">
             No skills added yet.
           </span>
         )}
       </div>
       <div className="mt-3 flex gap-2">
+        <label htmlFor={skillInputId} className="sr-only">
+          Add a skill
+        </label>
         <input
+          id={skillInputId}
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -1190,13 +1196,13 @@ function SkillsEditor({
             }
           }}
           placeholder="Type a skill and press enter..."
-          className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm transition outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:border-slate-700 dark:text-white dark:focus:ring-indigo-900/50"
+          className={`min-w-0 flex-1 ${INPUT_CONTROL_CLASS}`}
         />
         <button
           type="button"
           onClick={addSkill}
           disabled={!input.trim()}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-4 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-50 dark:bg-indigo-950/40 dark:text-indigo-400 dark:hover:bg-indigo-900/60"
+          className="border-border bg-primary-container text-on-primary-container hover:border-primary inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-semibold transition disabled:opacity-50"
         >
           <Plus className="h-3.5 w-3.5" />
           Add
@@ -1256,14 +1262,14 @@ function ListEditor<T extends object>({
         className="flex w-full items-center justify-between bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100/70 dark:bg-slate-900 dark:hover:bg-slate-800/60"
       >
         <span className="flex items-center gap-2 font-medium text-slate-900 dark:text-slate-100">
-          <Icon className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+          <Icon className="text-primary h-4 w-4" />
           {title}
-          <span className="text-xs font-normal text-slate-400 dark:text-slate-500">
+          <span className="text-xs font-normal text-slate-600 dark:text-slate-400">
             ({items.length})
           </span>
         </span>
         <ChevronDown
-          className={`h-4 w-4 text-slate-400 transition dark:text-slate-500 ${isOpen ? "rotate-180" : ""}`}
+          className={`text-muted h-4 w-4 transition ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -1307,7 +1313,7 @@ function ListEditor<T extends object>({
                   type="button"
                   onClick={addDraft}
                   disabled={!isDraftValid(draft)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-linear-to-r from-indigo-600 to-indigo-700 px-3 text-xs font-semibold text-white shadow-sm shadow-indigo-500/20 transition hover:from-indigo-500 hover:to-indigo-600 disabled:cursor-not-allowed disabled:opacity-50"
+                  className={PRIMARY_BUTTON_COMPACT_CLASS}
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add
@@ -1328,7 +1334,7 @@ function ListEditor<T extends object>({
             <button
               type="button"
               onClick={() => setIsAdding(true)}
-              className="inline-flex items-center gap-1.5 text-left text-sm font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+              className="text-primary decoration-primary/40 hover:decoration-primary inline-flex items-center gap-1.5 text-left text-sm font-semibold underline underline-offset-4"
             >
               <Plus className="h-4 w-4" />
               Add {title.toLowerCase()}

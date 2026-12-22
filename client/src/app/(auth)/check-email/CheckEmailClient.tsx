@@ -4,6 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Clock, ExternalLink, Loader2, Mail } from "lucide-react";
 import { AuthShell } from "@/components/auth/AuthShell";
+import {
+  FOCUS_RING_CLASS,
+  PRIMARY_BUTTON_CLASS,
+  SECONDARY_BUTTON_CLASS,
+} from "@/components/ui/buttonStyles";
 import { ApiError, apiRequest } from "@/lib/apiClient";
 import { getErrorMessage } from "@/lib/formErrors";
 
@@ -114,7 +119,7 @@ export default function CheckEmailClient({ email }: { email: string }) {
       description="Use the verification link we sent to confirm your account."
     >
       <div className="mt-7 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-200/80 bg-cyan-50/90 text-cyan-700 shadow-xs dark:border-cyan-900/40 dark:bg-cyan-950/50 dark:text-cyan-400">
+        <div className="border-border bg-primary-container text-primary mx-auto flex h-12 w-12 items-center justify-center rounded-xl border">
           <Mail className="h-6 w-6" aria-hidden="true" />
         </div>
         <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-300">
@@ -129,7 +134,7 @@ export default function CheckEmailClient({ email }: { email: string }) {
             href={webmailUrlFor(email)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-cyan-600 via-cyan-600 to-cyan-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-cyan-600/20 transition hover:from-cyan-500 hover:to-cyan-600 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 active:scale-[0.99]"
+            className={`mt-5 w-full ${PRIMARY_BUTTON_CLASS}`}
           >
             Open email app
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -145,7 +150,7 @@ export default function CheckEmailClient({ email }: { email: string }) {
           onClick={handleResend}
           disabled={isResending || countdown > 0 || !email}
           aria-disabled={isResending || countdown > 0 || !email}
-          className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-cyan-400 hover:text-cyan-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-600 dark:hover:text-cyan-400"
+          className={`mt-3 w-full ${SECONDARY_BUTTON_CLASS}`}
         >
           {isResending ? (
             <>
@@ -173,7 +178,7 @@ export default function CheckEmailClient({ email }: { email: string }) {
 
         <Link
           href="/login"
-          className="group mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 hover:text-cyan-800 hover:underline dark:text-cyan-400 dark:hover:text-cyan-300"
+          className={`group text-primary decoration-primary/40 hover:decoration-primary mt-5 inline-flex items-center gap-1.5 rounded text-sm font-semibold underline underline-offset-4 ${FOCUS_RING_CLASS}`}
         >
           <ArrowLeft
             className="h-4 w-4 transition-transform group-hover:-translate-x-0.5"

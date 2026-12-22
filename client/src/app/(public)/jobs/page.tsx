@@ -4,6 +4,10 @@ import { Suspense, useEffect, useState } from "react";
 import { LayoutGrid, List, Search, SlidersHorizontal } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { JobCard } from "@/components/jobs/JobCard";
+import {
+  FOCUS_RING_CLASS,
+  PRIMARY_BUTTON_CLASS,
+} from "@/components/ui/buttonStyles";
 import { apiRequest } from "@/lib/apiClient";
 import { addCompanyNames } from "@/lib/jobData";
 import { getErrorMessage } from "@/lib/formErrors";
@@ -95,16 +99,16 @@ function JobBoard() {
   }
 
   return (
-    <div className="flex-1 bg-slate-50/70 dark:bg-slate-950">
-      <section className="border-b border-slate-200/80 bg-white px-4 py-10 sm:px-6 dark:border-white/10 dark:bg-slate-950/60">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-xs font-bold tracking-wider text-cyan-600 uppercase dark:text-cyan-400">
+    <div className="bg-background flex-1">
+      <section className="border-border bg-surface border-b px-4 py-10 sm:px-6">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-primary text-xs font-semibold tracking-wider uppercase">
             Job board
           </p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+          <h1 className="text-foreground mt-1 text-3xl font-semibold tracking-tight">
             Find your next opportunity
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
+          <p className="text-muted mt-2 max-w-2xl text-sm leading-6">
             Search published roles and narrow the list by location, work type,
             or experience level.
           </p>
@@ -112,12 +116,12 @@ function JobBoard() {
           <form
             key={queryString}
             onSubmit={submitFilters}
-            className="mt-7 grid gap-3 rounded-xl border border-slate-200/90 bg-slate-50/80 p-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_0.8fr_auto] dark:border-white/10 dark:bg-slate-900"
+            className="border-border bg-background mt-7 grid gap-3 rounded-xl border p-4 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_0.8fr_auto]"
           >
             <label className="relative">
               <span className="sr-only">Keywords</span>
               <Search
-                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+                className="text-muted pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
                 aria-hidden="true"
               />
               <input
@@ -125,7 +129,7 @@ function JobBoard() {
                 name="q"
                 defaultValue={searchParams.get("q") ?? ""}
                 placeholder="Title, skill, or keyword"
-                className="h-11 w-full rounded-lg border border-slate-300/90 bg-white pr-3 pl-9 text-sm text-slate-950 transition outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-cyan-500/30"
+                className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 h-11 w-full rounded-lg border pr-3 pl-9 text-sm transition outline-none focus:ring-2"
               />
             </label>
             <label>
@@ -135,7 +139,7 @@ function JobBoard() {
                 name="location"
                 defaultValue={searchParams.get("location") ?? ""}
                 placeholder="Location"
-                className="h-11 w-full rounded-lg border border-slate-300/90 bg-white px-3 text-sm text-slate-950 transition outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:ring-cyan-500/30"
+                className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 h-11 w-full rounded-lg border px-3 text-sm transition outline-none focus:ring-2"
               />
             </label>
             <label>
@@ -143,7 +147,7 @@ function JobBoard() {
               <select
                 name="employmentType"
                 defaultValue={searchParams.get("employmentType") ?? ""}
-                className="h-11 w-full rounded-lg border border-slate-300/90 bg-white px-3 text-sm text-slate-800 transition outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:focus:ring-cyan-500/30"
+                className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 h-11 w-full rounded-lg border px-3 text-sm transition outline-none focus:ring-2"
               >
                 <option value="">All types</option>
                 <option value="full_time">Full time</option>
@@ -157,7 +161,7 @@ function JobBoard() {
               <select
                 name="experienceLevel"
                 defaultValue={searchParams.get("experienceLevel") ?? ""}
-                className="h-11 w-full rounded-lg border border-slate-300/90 bg-white px-3 text-sm text-slate-800 transition outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:focus:ring-cyan-500/30"
+                className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 h-11 w-full rounded-lg border px-3 text-sm transition outline-none focus:ring-2"
               >
                 <option value="">All levels</option>
                 <option value="entry">Entry</option>
@@ -166,10 +170,7 @@ function JobBoard() {
                 <option value="lead">Lead</option>
               </select>
             </label>
-            <button
-              type="submit"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-linear-to-r from-cyan-600 via-cyan-600 to-cyan-700 px-5 text-sm font-semibold text-white shadow-sm shadow-cyan-600/20 transition hover:from-cyan-500 hover:to-cyan-600 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 active:scale-[0.99] dark:from-cyan-500 dark:via-cyan-500 dark:to-cyan-600 dark:text-slate-950 dark:shadow-cyan-500/20 dark:hover:from-cyan-400 dark:hover:to-cyan-500"
-            >
+            <button type="submit" className={PRIMARY_BUTTON_CLASS}>
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
               Apply
             </button>
@@ -177,7 +178,7 @@ function JobBoard() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold text-slate-950 dark:text-white">
@@ -196,26 +197,28 @@ function JobBoard() {
               onClick={() => setViewMode("list")}
               title="List view"
               aria-label="List view"
-              className={`rounded-lg p-1.5 transition ${
+              aria-pressed={viewMode === "list"}
+              className={`flex h-9 w-9 items-center justify-center rounded-lg transition ${FOCUS_RING_CLASS} ${
                 viewMode === "list"
-                  ? "bg-cyan-50 text-cyan-700 shadow-xs dark:bg-cyan-950/60 dark:text-cyan-400"
-                  : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                  ? "bg-primary text-on-primary"
+                  : "text-muted hover:text-foreground"
               }`}
             >
-              <List className="h-4 w-4" />
+              <List className="h-4 w-4" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => setViewMode("grid")}
               title="Grid view"
               aria-label="Grid view"
-              className={`rounded-lg p-1.5 transition ${
+              aria-pressed={viewMode === "grid"}
+              className={`flex h-9 w-9 items-center justify-center rounded-lg transition ${FOCUS_RING_CLASS} ${
                 viewMode === "grid"
-                  ? "bg-cyan-50 text-cyan-700 shadow-xs dark:bg-cyan-950/60 dark:text-cyan-400"
-                  : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                  ? "bg-primary text-on-primary"
+                  : "text-muted hover:text-foreground"
               }`}
             >
-              <LayoutGrid className="h-4 w-4" />
+              <LayoutGrid className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -265,18 +268,18 @@ function JobBoard() {
               type="button"
               disabled={meta.page <= 1}
               onClick={() => changePage(meta.page - 1)}
-              className="h-10 rounded-lg border border-slate-300/80 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-cyan-300 hover:text-cyan-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-cyan-500/60 dark:hover:text-cyan-400"
+              className={`border-border-strong bg-surface text-foreground hover:border-primary hover:bg-primary-container hover:text-on-primary-container h-10 rounded-lg border px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS_RING_CLASS}`}
             >
               Previous
             </button>
-            <span className="text-sm text-slate-600 dark:text-slate-300">
+            <span className="text-muted text-sm">
               Page {meta.page} of {meta.totalPages}
             </span>
             <button
               type="button"
               disabled={meta.page >= meta.totalPages}
               onClick={() => changePage(meta.page + 1)}
-              className="h-10 rounded-lg border border-slate-300/80 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-cyan-300 hover:text-cyan-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-cyan-500/60 dark:hover:text-cyan-400"
+              className={`border-border-strong bg-surface text-foreground hover:border-primary hover:bg-primary-container hover:text-on-primary-container h-10 rounded-lg border px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS_RING_CLASS}`}
             >
               Next
             </button>

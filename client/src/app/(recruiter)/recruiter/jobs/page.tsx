@@ -157,7 +157,7 @@ export default function RecruiterJobsPage() {
       {/* Header Banner */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-700 dark:border-cyan-400/30 dark:bg-cyan-400/10 dark:text-cyan-300">
+          <div className="border-border bg-primary-container text-on-primary-container inline-flex items-center gap-2 rounded-md border px-3 py-1 text-xs font-semibold">
             <BriefcaseBusiness className="h-3.5 w-3.5" />
             Recruiter Workspace
           </div>
@@ -173,7 +173,7 @@ export default function RecruiterJobsPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/recruiter/jobs/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-cyan-600 via-cyan-600 to-cyan-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-cyan-600/25 transition hover:from-cyan-500 hover:to-cyan-600 hover:shadow-lg active:scale-[0.98]"
+            className="bg-primary text-on-primary hover:bg-primary-hover inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98]"
           >
             <Plus className="h-4 w-4" />
             Post a New Job
@@ -207,10 +207,10 @@ export default function RecruiterJobsPage() {
               >
                 {tab.label}
                 <span
-                  className={`py-0.2 rounded-full px-1.5 text-[10px] ${
+                  className={`rounded-full px-1.5 py-0.5 text-[11px] ${
                     isSelected
                       ? "bg-slate-700 text-slate-200 dark:bg-slate-200 dark:text-slate-800"
-                      : "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                      : "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
                   }`}
                 >
                   {counts[tab.key]}
@@ -232,7 +232,7 @@ export default function RecruiterJobsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter by title, skill, location..."
-            className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pr-3 pl-9 text-xs text-slate-900 transition outline-none placeholder:text-slate-400 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:ring-cyan-500/30"
+            className="border-border-strong bg-surface text-foreground placeholder:text-muted focus:border-primary focus:ring-primary/20 w-full rounded-lg border py-1.5 pr-3 pl-9 text-xs transition outline-none focus:ring-2"
           />
         </div>
       </div>
@@ -279,7 +279,7 @@ export default function RecruiterJobsPage() {
         </div>
       ) : filteredJobs.length === 0 ? (
         <div className="mt-12 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 p-12 text-center dark:border-slate-800">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-cyan-50 text-cyan-600 dark:bg-cyan-950/50 dark:text-cyan-400">
+          <div className="border-border bg-primary-container text-primary flex h-12 w-12 items-center justify-center rounded-xl border">
             <BriefcaseBusiness className="h-7 w-7" />
           </div>
           <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
@@ -294,7 +294,7 @@ export default function RecruiterJobsPage() {
           </p>
           <Link
             href="/recruiter/jobs/new"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-semibold text-white shadow-md transition hover:bg-cyan-500"
+            className="bg-primary text-on-primary hover:bg-primary-hover mt-6 inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition"
           >
             <Plus className="h-4 w-4" />
             Post a Job
@@ -337,7 +337,7 @@ export default function RecruiterJobsPage() {
                       <h3 className="text-base font-bold text-slate-900 dark:text-white">
                         <Link
                           href={`/jobs/${job._id}`}
-                          className="transition hover:text-cyan-600 dark:hover:text-cyan-400"
+                          className="underline-offset-4 transition hover:underline"
                         >
                           {job.title}
                         </Link>
@@ -369,9 +369,7 @@ export default function RecruiterJobsPage() {
 
                       {job.skillsRequired.length > 0 && (
                         <div className="hidden items-center gap-1.5 md:flex">
-                          <span className="text-slate-300 dark:text-slate-700">
-                            •
-                          </span>
+                          <span className="text-muted">•</span>
                           {job.skillsRequired.slice(0, 3).map((skill) => (
                             <span
                               key={skill}
@@ -396,7 +394,7 @@ export default function RecruiterJobsPage() {
                   {/* Applicant Count CTA */}
                   <Link
                     href={`/recruiter/jobs/${job._id}/applications`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-cyan-50 px-3 py-2 text-xs font-bold text-cyan-700 transition hover:bg-cyan-100 dark:bg-cyan-950/60 dark:text-cyan-300 dark:hover:bg-cyan-900/60"
+                    className="border-border bg-primary-container text-on-primary-container hover:border-primary inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition"
                   >
                     <Users className="h-4 w-4" />
                     {job.applicationCount === 1
@@ -490,7 +488,7 @@ export default function RecruiterJobsPage() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
         >
           <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400">

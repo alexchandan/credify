@@ -4,6 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { AuthShell } from "@/components/auth/AuthShell";
+import {
+  FOCUS_RING_CLASS,
+  PRIMARY_BUTTON_CLASS,
+} from "@/components/ui/buttonStyles";
 import { apiRequest } from "@/lib/apiClient";
 import { getErrorMessage } from "@/lib/formErrors";
 
@@ -67,7 +71,7 @@ export default function VerifyEmailClient({ token }: { token: string }) {
         description="We are confirming your verification link."
       >
         <div className="mt-7 text-center" role="status" aria-live="polite">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-200/80 bg-cyan-50/90 text-cyan-700 shadow-xs dark:border-cyan-900/40 dark:bg-cyan-950/50 dark:text-cyan-400">
+          <div className="border-border bg-primary-container text-primary mx-auto flex h-12 w-12 items-center justify-center rounded-xl border">
             <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" />
           </div>
           <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">
@@ -88,10 +92,7 @@ export default function VerifyEmailClient({ token }: { token: string }) {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-200/80 bg-emerald-50 text-emerald-600 shadow-sm dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-400">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
-          <Link
-            href="/login"
-            className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-linear-to-r from-cyan-600 via-cyan-600 to-cyan-700 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-cyan-600/20 transition hover:from-cyan-500 hover:to-cyan-600 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 active:scale-[0.99]"
-          >
+          <Link href="/login" className={`mt-6 w-full ${PRIMARY_BUTTON_CLASS}`}>
             Go to sign in
           </Link>
         </div>
@@ -112,7 +113,7 @@ export default function VerifyEmailClient({ token }: { token: string }) {
           Need a new link?{" "}
           <Link
             href="/register"
-            className="font-semibold text-cyan-700 hover:text-cyan-800 hover:underline dark:text-cyan-400 dark:hover:text-cyan-300"
+            className={`text-primary decoration-primary/40 hover:decoration-primary font-semibold underline underline-offset-4 ${FOCUS_RING_CLASS}`}
           >
             Register again
           </Link>{" "}

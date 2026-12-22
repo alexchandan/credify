@@ -158,7 +158,7 @@ export default function CandidateProfileSkeleton() {
       </main>
 
       {/* Bottom action bar */}
-      <div className="fixed inset-x-0 bottom-0 border-t border-slate-200 bg-white/95 backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
+      <div className="border-border bg-surface fixed inset-x-0 bottom-0 border-t">
         <div className="mx-auto flex max-w-5xl items-center justify-end gap-3 px-4 py-3 lg:px-6">
           <div className={`h-3 w-24 rounded ${skeleton}`} />
           <div className={`h-9 w-20 rounded-md ${skeleton}`} />

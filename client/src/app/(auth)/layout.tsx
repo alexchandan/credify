@@ -8,7 +8,7 @@ export default function AuthLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <main className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
+    <main className="bg-background text-foreground flex min-h-screen flex-col">
       {children}
     </main>
   );

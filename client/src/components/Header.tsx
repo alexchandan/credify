@@ -25,6 +25,11 @@ import { useAuth, type AuthUser } from "@/context/AuthContext";
 import { apiRequest, getCurrentAccessToken } from "@/lib/apiClient";
 import { API_BASE_URL } from "@/lib/apiBaseUrl";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import {
+  FOCUS_RING_CLASS,
+  PRIMARY_BUTTON_CLASS,
+  PRIMARY_BUTTON_COMPACT_CLASS,
+} from "@/components/ui/buttonStyles";
 import type { DashboardNotification } from "@/types/dashboard";
 import { NotificationSkeleton } from "./ui/skeletons/NotificationSkeleton";
 
@@ -94,10 +99,10 @@ function NavLink({
       href={item.href}
       onClick={onClick}
       aria-current={isActive ? "page" : undefined}
-      className={`text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500 ${
+      className={`text-sm font-medium transition ${FOCUS_RING_CLASS} ${
         isActive
-          ? "font-semibold text-indigo-600 dark:text-indigo-400"
-          : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+          ? "text-primary decoration-primary/40 font-semibold underline underline-offset-8"
+          : "text-muted hover:text-foreground"
       }`}
     >
       {item.label}
@@ -125,7 +130,7 @@ function UserAvatar({
     />
   ) : (
     <span
-      className={`flex ${dimensions} items-center justify-center rounded-full bg-linear-to-br from-cyan-500 to-cyan-700 text-xs font-bold text-slate-950 shadow-sm`}
+      className={`flex ${dimensions} bg-primary text-on-primary items-center justify-center rounded-full text-xs font-semibold`}
       aria-hidden="true"
     >
       {initial}
@@ -158,6 +163,7 @@ export function Nav() {
   const accountMenuRef = useRef<HTMLDivElement>(null);
   const notificationMenuRef = useRef<HTMLDivElement>(null);
   const showAuthSkeleton = !user && isLoading;
+  const isGuestLanding = pathname === "/" && !user && !showAuthSkeleton;
   const navItems = navItemsFor(user);
   const unreadCount =
     user && notificationState?.userId === user.id
@@ -399,30 +405,137 @@ export function Nav() {
     }
   }
 
+  if (isGuestLanding) {
+    return (
+      <header className="border-border bg-surface text-foreground sticky top-0 z-40 border-b">
+        <div className="mx-auto flex h-18 max-w-[1200px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+          <Link
+            href="/"
+            onClick={() => setIsMobileMenuOpen(false)}
+            aria-label="Credify home"
+            className="text-foreground focus-visible:outline-primary flex shrink-0 items-center gap-2.5 rounded-md text-xl font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <Logo size={28} variant="brand" />
+            <span>Credify</span>
+          </Link>
+
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-8 md:flex"
+          >
+            <Link
+              href="/jobs"
+              className="text-muted hover:text-primary focus-visible:outline-primary rounded-md px-1 py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              Find jobs
+            </Link>
+            <Link
+              href="/register?role=recruiter"
+              className="text-muted hover:text-primary focus-visible:outline-primary rounded-md px-1 py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              For employers
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeToggle variant="graphite" />
+
+            <div className="hidden items-center gap-3 md:flex">
+              <Link
+                href="/login"
+                className="text-muted hover:bg-surface-subtle hover:text-foreground focus-visible:outline-primary inline-flex min-h-10 items-center justify-center rounded-lg px-3.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/register?role=candidate"
+                className="bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-primary inline-flex min-h-10 items-center justify-center rounded-lg px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                Get started
+              </Link>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((open) => !open)}
+              aria-label={
+                isMobileMenuOpen ? "Close navigation" : "Open navigation"
+              }
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
+              className="text-foreground hover:bg-surface-subtle focus-visible:outline-primary flex h-11 w-11 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden"
+            >
+              {isMobileMenuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {isMobileMenuOpen && (
+          <div
+            id="mobile-navigation"
+            className="border-border bg-surface max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t px-4 py-5 md:hidden"
+          >
+            <nav
+              aria-label="Mobile"
+              className="border-border flex flex-col gap-1 border-b pb-4"
+            >
+              <Link
+                href="/jobs"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-foreground hover:bg-surface-subtle flex min-h-11 items-center rounded-lg px-2 text-sm font-medium transition-colors"
+              >
+                Find jobs
+              </Link>
+              <Link
+                href="/register?role=recruiter"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-foreground hover:bg-surface-subtle flex min-h-11 items-center rounded-lg px-2 text-sm font-medium transition-colors"
+              >
+                For employers
+              </Link>
+            </nav>
+
+            <div className="grid grid-cols-2 gap-3 pt-4">
+              <Link
+                href="/login"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="border-border bg-surface text-foreground hover:bg-surface-subtle inline-flex min-h-11 items-center justify-center rounded-lg border text-sm font-medium transition-colors"
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/register?role=candidate"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="bg-primary text-on-primary hover:bg-primary-hover inline-flex min-h-11 items-center justify-center rounded-lg text-sm font-medium transition-colors"
+              >
+                Get started
+              </Link>
+            </div>
+          </div>
+        )}
+      </header>
+    );
+  }
+
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-slate-950/90">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
+    <header className="border-border bg-surface sticky top-0 z-40 border-b">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           onClick={() => setIsMobileMenuOpen(false)}
           aria-label="Credify home"
-          className="group flex shrink-0 items-center gap-2.5 text-xl font-extrabold tracking-tight text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400 dark:text-white"
+          className={`text-foreground flex shrink-0 items-center gap-2.5 rounded-md text-lg font-semibold tracking-tight ${FOCUS_RING_CLASS}`}
         >
-          <Logo
-            size={30}
-            className="transition-transform duration-300 group-hover:scale-105"
-          />
-          <span>
-            Cre
-            <span className="bg-linear-to-r from-cyan-600 to-emerald-600 bg-clip-text text-transparent dark:from-[#22d3ee] dark:to-[#67e8f9]">
-              di
-            </span>
-            fy
-          </span>
+          <Logo size={26} variant="brand" />
+          <span>Credify</span>
         </Link>
 
         <nav
-          aria-label="Primary navigation"
+          aria-label="Primary"
           className="ml-5 hidden items-center gap-6 md:flex"
         >
           {navItems.map((item) => (
@@ -441,7 +554,7 @@ export function Nav() {
             </label>
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+              className="text-muted pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
             />
             <input
               id="header-job-search"
@@ -449,7 +562,7 @@ export function Nav() {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search jobs"
-              className="h-10 w-full rounded-lg border border-slate-300/90 bg-slate-50 pr-3 pl-9 text-sm text-slate-950 transition outline-none focus:border-cyan-500 focus:bg-white focus:ring-2 focus:ring-cyan-100 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-white dark:focus:bg-slate-950 dark:focus:ring-cyan-500/30"
+              className="border-border-strong bg-background text-foreground placeholder:text-muted focus:border-primary focus:bg-surface focus:ring-primary/20 h-10 w-full rounded-lg border pr-3 pl-9 text-sm transition outline-none focus:ring-2"
             />
           </form>
 
@@ -470,7 +583,7 @@ export function Nav() {
                 aria-expanded={isNotificationsOpen}
                 aria-controls="notifications-menu"
                 title="Notifications"
-                className="relative flex h-10 w-10 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                className={`relative flex h-10 w-10 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white ${FOCUS_RING_CLASS}`}
               >
                 <Bell className="h-5 w-5" aria-hidden="true" />
                 {unreadCount !== null && unreadCount > 0 && (
@@ -483,7 +596,7 @@ export function Nav() {
                 <>
                   {/* Backdrop for mobile */}
                   <div
-                    className="fixed inset-0 z-40 bg-slate-950/25 backdrop-blur-xs sm:hidden"
+                    className="fixed inset-0 z-40 bg-slate-950/35 sm:hidden"
                     onClick={() => setIsNotificationsOpen(false)}
                     aria-hidden="true"
                   />
@@ -492,7 +605,7 @@ export function Nav() {
                     id="notifications-menu"
                     role="region"
                     aria-label="Notifications"
-                    className="fixed inset-x-3 top-16 z-50 flex max-h-[calc(100dvh-5rem)] flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 shadow-2xl backdrop-blur-xl sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:max-h-none sm:w-88 dark:border-slate-800 dark:bg-slate-900/95"
+                    className="border-border bg-surface fixed inset-x-3 top-16 z-50 flex max-h-[calc(100dvh-5rem)] flex-col overflow-hidden rounded-xl border shadow-lg sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:max-h-none sm:w-88"
                   >
                     <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
                       <div className="flex items-center gap-2">
@@ -512,7 +625,7 @@ export function Nav() {
                             type="button"
                             onClick={() => void markAllNotificationsRead()}
                             disabled={isMarkingNotificationsRead}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 hover:text-cyan-700 disabled:opacity-50 dark:text-cyan-400 dark:hover:text-cyan-300"
+                            className={`text-primary hover:bg-primary-container inline-flex min-h-8 items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold disabled:opacity-50 ${FOCUS_RING_CLASS}`}
                           >
                             {isMarkingNotificationsRead ? (
                               <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
@@ -527,7 +640,7 @@ export function Nav() {
                           type="button"
                           onClick={() => setIsNotificationsOpen(false)}
                           aria-label="Close notifications"
-                          className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 sm:hidden dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                          className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 sm:hidden dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -545,11 +658,11 @@ export function Nav() {
                       </p>
                     ) : notifications.length === 0 ? (
                       <div className="flex min-h-72 flex-col items-center justify-center px-4 py-8 text-center text-slate-500 dark:text-slate-400">
-                        <Bell className="h-8 w-8 text-slate-300 dark:text-slate-700" />
-                        <p className="mt-2 text-sm font-medium">
+                        <Bell className="text-border-strong h-8 w-8" />
+                        <p className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">
                           No notifications yet
                         </p>
-                        <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">
+                        <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                           Updates on applications and roles will show up here.
                         </p>
                       </div>
@@ -558,17 +671,17 @@ export function Nav() {
                         {notifications.map((notification) => (
                           <div
                             key={notification._id}
-                            className={`flex items-start gap-3 px-4 py-3.5 transition hover:bg-slate-50/80 dark:hover:bg-slate-800/50 ${
+                            className={`hover:bg-background flex items-start gap-3 px-4 py-3.5 transition ${
                               notification.isRead
                                 ? ""
-                                : "bg-cyan-50/50 dark:bg-cyan-950/20"
+                                : "bg-primary-container/60"
                             }`}
                           >
                             <span
                               className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
                                 notification.isRead
                                   ? "bg-transparent"
-                                  : "bg-cyan-500 shadow-xs shadow-cyan-500/50"
+                                  : "bg-primary"
                               }`}
                             />
                             <div className="min-w-0 flex-1">
@@ -581,7 +694,7 @@ export function Nav() {
                               >
                                 {notification.message}
                               </p>
-                              <p className="mt-1 text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                              <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                                 {shortDate(notification.createdAt)}
                               </p>
                             </div>
@@ -605,10 +718,9 @@ export function Nav() {
               <button
                 type="button"
                 onClick={() => setIsAccountMenuOpen((open) => !open)}
-                aria-haspopup="true"
                 aria-expanded={isAccountMenuOpen}
                 aria-controls="account-menu"
-                className="flex h-10 items-center gap-2 rounded-lg px-1.5 text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:text-slate-200 dark:hover:bg-slate-800"
+                className={`flex h-10 items-center gap-2 rounded-lg px-1.5 text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 ${FOCUS_RING_CLASS}`}
               >
                 <UserAvatar user={user} />
                 <ChevronDown
@@ -621,7 +733,7 @@ export function Nav() {
               {isAccountMenuOpen && (
                 <div
                   id="account-menu"
-                  className="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border border-slate-200/80 bg-white/95 py-1 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95"
+                  className="border-border bg-surface absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border py-1 shadow-lg"
                 >
                   <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
                     <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
@@ -730,14 +842,11 @@ export function Nav() {
             <div className="hidden items-center gap-2 md:flex">
               <Link
                 href="/login"
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300/80 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+                className={`inline-flex h-10 items-center justify-center rounded-lg border border-slate-300/80 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-950 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white ${FOCUS_RING_CLASS}`}
               >
                 Sign in
               </Link>
-              <Link
-                href="/register"
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-linear-to-r from-cyan-600 via-cyan-600 to-cyan-700 px-4 text-white shadow-sm shadow-cyan-600/20 transition hover:from-cyan-500 hover:to-cyan-600 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 active:scale-[0.99] dark:from-cyan-500 dark:via-cyan-500 dark:to-cyan-600 dark:text-slate-950 dark:shadow-cyan-500/25 dark:hover:from-cyan-400 dark:hover:to-cyan-500"
-              >
+              <Link href="/register" className={PRIMARY_BUTTON_COMPACT_CLASS}>
                 Get started
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -752,7 +861,7 @@ export function Nav() {
             }
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation"
-            className="flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 md:hidden dark:text-slate-200 dark:hover:bg-slate-800"
+            className={`flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 md:hidden dark:text-slate-200 dark:hover:bg-slate-800 ${FOCUS_RING_CLASS}`}
           >
             {isMobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -766,7 +875,7 @@ export function Nav() {
       {isMobileMenuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-slate-200 bg-white px-4 py-4 md:hidden dark:border-slate-800 dark:bg-slate-950"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white px-4 py-4 md:hidden dark:border-slate-800 dark:bg-slate-950"
         >
           <form
             onSubmit={handleSearchSubmit}
@@ -778,7 +887,7 @@ export function Nav() {
             </label>
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+              className="text-muted pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2"
             />
             <input
               id="mobile-job-search"
@@ -786,12 +895,12 @@ export function Nav() {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search jobs"
-              className="h-11 w-full rounded-lg border border-slate-300 bg-slate-50 pr-3 pl-9 text-sm outline-none focus:border-cyan-500 focus:bg-white focus:ring-2 focus:ring-cyan-100 dark:border-slate-700 dark:bg-slate-900 dark:focus:bg-slate-950 dark:focus:ring-cyan-500/30"
+              className="border-border-strong bg-background text-foreground placeholder:text-muted focus:border-primary focus:bg-surface focus:ring-primary/20 h-11 w-full rounded-lg border pr-3 pl-9 text-sm outline-none focus:ring-2"
             />
           </form>
 
           <nav
-            aria-label="Mobile navigation"
+            aria-label="Mobile"
             className="mt-4 flex flex-col items-start gap-4 border-b border-slate-100 pb-4 dark:border-slate-800"
           >
             {navItems.map((item) => (
@@ -802,6 +911,19 @@ export function Nav() {
                 onClick={() => setIsMobileMenuOpen(false)}
               />
             ))}
+            {(user?.role === "candidate" || user?.role === "recruiter") && (
+              <NavLink
+                item={{
+                  href:
+                    user.role === "candidate"
+                      ? "/candidate/profile#account-settings"
+                      : "/recruiter/profile#account-settings",
+                  label: "Account settings",
+                }}
+                pathname={pathname}
+                onClick={() => setIsMobileMenuOpen(false)}
+              />
+            )}
           </nav>
 
           {user ? (
@@ -815,7 +937,7 @@ export function Nav() {
                 className="mb-4 flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 <div className="flex items-center gap-2.5">
-                  <Bell className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
+                  <Bell className="text-primary h-4 w-4" />
                   <span>Notifications</span>
                 </div>
                 {unreadCount !== null && unreadCount > 0 ? (
@@ -823,7 +945,7 @@ export function Nav() {
                     {unreadCount} new
                   </span>
                 ) : (
-                  <span className="text-xs font-normal text-slate-400">
+                  <span className="text-xs font-normal text-slate-600 dark:text-slate-400">
                     All caught up
                   </span>
                 )}
@@ -867,7 +989,8 @@ export function Nav() {
               </Link>
               <Link
                 href="/register"
-                className="inline-flex h-11 items-center justify-center rounded-lg bg-linear-to-r from-cyan-600 to-cyan-700 text-sm font-semibold text-white shadow-sm dark:from-cyan-500 dark:to-cyan-600 dark:text-slate-950"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={PRIMARY_BUTTON_CLASS}
               >
                 Get started
               </Link>

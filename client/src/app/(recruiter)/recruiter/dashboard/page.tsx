@@ -145,7 +145,7 @@ export default function RecruiterDashboardPage() {
               setError(null);
               setReloadToken((value) => value + 1);
             }}
-            className="mt-6 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-linear-to-r from-cyan-600 to-cyan-700 px-5 text-sm font-semibold text-white shadow-sm shadow-cyan-600/20 transition hover:from-cyan-500 hover:to-cyan-600 active:scale-[0.99]"
+            className="bg-primary text-on-primary hover:bg-primary-hover mt-6 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition active:scale-[0.99]"
           >
             <RefreshCw className="h-4 w-4" />
             Try again
@@ -161,20 +161,19 @@ export default function RecruiterDashboardPage() {
   const inPipelineActionable = inReviewCount + shortlistedCount;
 
   return (
-    <main className="flex-1 bg-slate-50/70 dark:bg-slate-950">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <main className="bg-background flex-1">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         {/* Workspace Top Header */}
-        <header className="relative flex flex-col justify-between gap-6 border-b border-slate-200/80 pb-8 sm:flex-row sm:items-end dark:border-slate-800">
+        <header className="border-border relative flex flex-col justify-between gap-6 border-b pb-8 sm:flex-row sm:items-end">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/20 bg-cyan-50/80 px-3 py-1 text-xs font-semibold text-cyan-700 backdrop-blur-xs dark:border-cyan-500/30 dark:bg-cyan-950/40 dark:text-cyan-300">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-500" />
+              <span className="border-border bg-primary-container text-on-primary-container inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold">
                 Recruiter Workspace
               </span>
               {company && (
                 <Link
                   href="/recruiter/profile#company"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3 py-1 text-xs font-medium text-slate-700 transition hover:border-cyan-500/40 hover:text-cyan-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-cyan-400"
+                  className="border-border bg-surface text-foreground hover:border-primary hover:text-primary inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-medium transition"
                 >
                   <Building2 className="h-3.5 w-3.5 text-slate-400" />
                   <span>{company.name}</span>
@@ -214,7 +213,7 @@ export default function RecruiterDashboardPage() {
             </Link>
             <Link
               href="/recruiter/jobs/new"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-linear-to-r from-cyan-600 via-cyan-600 to-cyan-700 px-5 text-sm font-semibold text-white shadow-md shadow-cyan-600/20 transition hover:from-cyan-500 hover:to-cyan-600 active:scale-[0.99]"
+              className="bg-primary text-on-primary hover:bg-primary-hover inline-flex min-h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition active:scale-[0.99]"
             >
               <Plus className="h-4 w-4" />
               Post a Job
@@ -287,7 +286,7 @@ export default function RecruiterDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedStatusFilter("all")}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 hover:text-cyan-700 dark:text-cyan-400"
+                    className="text-primary inline-flex items-center gap-1 text-xs font-semibold underline-offset-4 hover:underline"
                   >
                     Reset stage filter
                   </button>
@@ -305,9 +304,9 @@ export default function RecruiterDashboardPage() {
                       const percent =
                         (count / dashboard.applications.total) * 100;
                       const barColors: Record<ApplicationStatus, string> = {
-                        applied: "bg-blue-500",
+                        applied: "bg-muted",
                         under_review: "bg-amber-500",
-                        shortlisted: "bg-cyan-500",
+                        shortlisted: "bg-blue-500",
                         hired: "bg-emerald-500",
                         rejected: "bg-rose-400",
                         withdrawn: "bg-slate-400",
@@ -344,8 +343,8 @@ export default function RecruiterDashboardPage() {
                       }
                       className={`group relative flex flex-col justify-between rounded-xl border p-4 text-left transition-all duration-150 ${
                         isSelected
-                          ? "border-cyan-500 bg-cyan-50/50 shadow-xs ring-2 ring-cyan-500/20 dark:border-cyan-500 dark:bg-cyan-950/40"
-                          : "border-slate-200/80 bg-slate-50/60 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-100 hover:shadow-xs dark:border-slate-800/80 dark:bg-slate-950/40 dark:hover:border-slate-700 dark:hover:bg-slate-800/80"
+                          ? "border-primary bg-primary-container ring-primary/15 ring-2"
+                          : "border-border bg-background hover:border-border-strong hover:bg-surface-subtle"
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -355,7 +354,7 @@ export default function RecruiterDashboardPage() {
                           <Icon className="h-4 w-4" />
                         </span>
                         {isSelected && (
-                          <span className="flex h-2 w-2 rounded-full bg-cyan-500" />
+                          <span className="bg-primary flex h-2 w-2 rounded-full" />
                         )}
                       </div>
                       <div className="mt-3">
@@ -389,7 +388,7 @@ export default function RecruiterDashboardPage() {
                   </div>
                   <Link
                     href="/jobs"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 transition hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300"
+                    className="text-primary inline-flex items-center gap-1 text-xs font-semibold underline-offset-4 transition hover:underline"
                   >
                     View active roles
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -414,7 +413,7 @@ export default function RecruiterDashboardPage() {
                             <div className="min-w-0 flex-1">
                               <Link
                                 href={`/jobs/${application.jobId}`}
-                                className="block truncate text-sm font-semibold text-slate-900 transition hover:text-cyan-600 dark:text-slate-100 dark:hover:text-cyan-400"
+                                className="text-foreground hover:text-primary block truncate text-sm font-semibold underline-offset-4 transition hover:underline"
                               >
                                 {application.jobTitle ??
                                   "Role title unavailable"}
@@ -470,7 +469,7 @@ export default function RecruiterDashboardPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedStatusFilter("all")}
-                          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-cyan-600 dark:hover:bg-slate-800/80"
+                          className="border-border-strong bg-surface text-foreground hover:border-primary hover:bg-primary-container hover:text-on-primary-container mt-4 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold"
                         >
                           Clear stage filter
                         </button>
@@ -496,7 +495,7 @@ export default function RecruiterDashboardPage() {
                             className="h-12 w-12 rounded-xl object-cover ring-1 ring-slate-200 dark:ring-slate-700"
                           />
                         ) : (
-                          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 ring-1 ring-cyan-200 dark:bg-cyan-950/50 dark:text-cyan-300 dark:ring-cyan-900">
+                          <span className="border-border bg-primary-container text-primary flex h-12 w-12 items-center justify-center rounded-lg border">
                             <Building2 className="h-6 w-6" />
                           </span>
                         )}
@@ -512,10 +511,11 @@ export default function RecruiterDashboardPage() {
                       </div>
                       <Link
                         href="/recruiter/profile#company"
-                        className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                        aria-label="Edit company profile"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                         title="Edit company profile"
                       >
-                        <ExternalLink className="h-4 w-4" />
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       </Link>
                     </div>
 
@@ -525,7 +525,7 @@ export default function RecruiterDashboardPage() {
                           href={company.websiteUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-600 hover:underline dark:text-cyan-400"
+                          className="text-primary inline-flex items-center gap-1.5 text-xs font-medium hover:underline"
                         >
                           <ExternalLink className="h-3 w-3" />
                           {company.websiteUrl.replace(/^https?:\/\//, "")}
@@ -548,7 +548,7 @@ export default function RecruiterDashboardPage() {
                     </div>
                     <Link
                       href="/recruiter/jobs"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 transition hover:text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300"
+                      className="text-primary inline-flex items-center gap-1 text-xs font-semibold underline-offset-4 transition hover:underline"
                     >
                       Manage all
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -566,7 +566,7 @@ export default function RecruiterDashboardPage() {
                             className="group flex items-center justify-between gap-3 px-6 py-4 transition hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
                           >
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-semibold text-slate-900 transition group-hover:text-cyan-600 dark:text-slate-100 dark:group-hover:text-cyan-400">
+                              <p className="text-foreground group-hover:text-primary truncate text-sm font-semibold underline-offset-4 transition group-hover:underline">
                                 {job.title}
                               </p>
                               <div className="mt-1 flex flex-wrap items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
@@ -595,7 +595,7 @@ export default function RecruiterDashboardPage() {
                                 </span>
                               </div>
                             </div>
-                            <ChevronRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-cyan-600 dark:group-hover:text-cyan-400" />
+                            <ChevronRight className="text-muted group-hover:text-primary h-4 w-4 shrink-0 transition group-hover:translate-x-0.5" />
                           </Link>
                         );
                       })}
@@ -616,19 +616,18 @@ export default function RecruiterDashboardPage() {
                 </section>
 
                 {/* Quick Recruiter Tips & Next Steps */}
-                <div className="rounded-2xl border border-cyan-100 bg-linear-to-br from-cyan-50/80 to-slate-50/50 p-5 dark:border-cyan-950/60 dark:from-cyan-950/20 dark:to-slate-900/40">
+                <div className="border-border bg-surface rounded-xl border p-5">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-600 text-white shadow-xs">
+                    <span className="bg-primary text-on-primary flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
                       <Sparkles className="h-4 w-4" />
                     </span>
                     <div>
-                      <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                      <h4 className="text-foreground text-sm font-semibold">
                         Hiring on Credify
                       </h4>
-                      <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
-                        Candidate credentials and experience badges are verified
-                        for accuracy, ensuring high signal throughout your
-                        pipeline.
+                      <p className="text-muted mt-1 text-xs leading-5">
+                        Review structured candidate profiles, work history, and
+                        submitted resumes side by side in your pipeline.
                       </p>
                     </div>
                   </div>
@@ -659,12 +658,12 @@ function StatCard({
 }) {
   const tones = {
     cyan: {
-      bg: "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/50 dark:text-cyan-300",
-      accent: "text-cyan-600 dark:text-cyan-400",
+      bg: "bg-primary-container text-primary",
+      accent: "text-primary",
     },
     indigo: {
-      bg: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300",
-      accent: "text-indigo-600 dark:text-indigo-400",
+      bg: "bg-primary-container text-primary",
+      accent: "text-primary",
     },
     emerald: {
       bg: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300",
@@ -689,7 +688,7 @@ function StatCard({
           <Icon className="h-5 w-5" />
         </span>
         {href && (
-          <span className="text-xs font-semibold text-slate-400 transition group-hover:text-amber-600 dark:group-hover:text-amber-400">
+          <span className="text-xs font-semibold text-slate-600 transition group-hover:text-amber-700 dark:text-slate-400 dark:group-hover:text-amber-400">
             View &rarr;
           </span>
         )}
@@ -718,58 +717,55 @@ function StatCard({
 
 function CompanyPrompt() {
   return (
-    <section className="relative mt-8 overflow-hidden rounded-3xl bg-linear-to-br from-slate-900 via-slate-950 to-cyan-950 p-7 text-white shadow-2xl sm:p-10">
-      <div className="pointer-events-none absolute -top-24 -right-20 h-80 w-80 rounded-full bg-cyan-500/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl" />
-
+    <section className="border-border relative mt-8 overflow-hidden rounded-2xl border bg-[#252923] p-7 text-[#F6F5EF] sm:p-10">
       <div className="relative max-w-2xl">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-200">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-[#F6F5EF]">
           <Sparkles className="h-3.5 w-3.5" /> Getting started with hiring
         </span>
 
-        <h2 className="mt-5 text-2xl font-bold tracking-tight sm:text-3xl">
+        <h2 className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">
           Complete your company profile
         </h2>
-        <p className="mt-3 text-sm leading-6 text-slate-300">
-          Add your company details and logo to unlock verified job postings and
-          build credibility with top candidates.
+        <p className="mt-3 text-sm leading-6 text-[#C4C8BF]">
+          Add your company details and logo to unlock job postings and connect
+          with candidates.
         </p>
 
         {/* 3 Step Roadmap */}
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/20 text-xs font-bold text-cyan-300">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/15 text-xs font-semibold text-white">
               1
             </span>
             <h3 className="mt-3 text-sm font-semibold text-white">
               Company Details
             </h3>
-            <p className="mt-1 text-xs leading-5 text-slate-400">
+            <p className="mt-1 text-xs leading-5 text-[#C4C8BF]">
               Name, website, industry, and branding logo.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/20 text-xs font-bold text-cyan-300">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/15 text-xs font-semibold text-white">
               2
             </span>
             <h3 className="mt-3 text-sm font-semibold text-white">
               Post Open Roles
             </h3>
-            <p className="mt-1 text-xs leading-5 text-slate-400">
+            <p className="mt-1 text-xs leading-5 text-[#C4C8BF]">
               Publish job requisitions to the Credify talent board.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/20 text-xs font-bold text-cyan-300">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/15 text-xs font-semibold text-white">
               3
             </span>
             <h3 className="mt-3 text-sm font-semibold text-white">
               Review & Hire
             </h3>
-            <p className="mt-1 text-xs leading-5 text-slate-400">
-              Evaluate verified applicant profiles and credentials.
+            <p className="mt-1 text-xs leading-5 text-[#C4C8BF]">
+              Evaluate applicant profiles, resumes, and credentials.
             </p>
           </div>
         </div>
@@ -777,7 +773,7 @@ function CompanyPrompt() {
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Link
             href="/recruiter/profile#company"
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-linear-to-r from-cyan-500 to-cyan-600 px-5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:from-cyan-400 hover:to-cyan-500 active:scale-[0.99]"
+            className="dark:bg-primary dark:text-on-primary dark:hover:bg-primary-hover inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-[#252923] transition hover:bg-[#E5EDE6] hover:text-[#1B4F3E] active:scale-[0.99]"
           >
             Set up company profile
             <ArrowRight className="h-4 w-4" />

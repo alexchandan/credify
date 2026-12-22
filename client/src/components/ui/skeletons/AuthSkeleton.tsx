@@ -9,8 +9,8 @@ export function AuthSkeleton({ isRegister = false }: { isRegister?: boolean }) {
     >
       <div className="relative w-full rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-slate-200/40 sm:p-8 dark:border-white/10 dark:bg-slate-900 dark:shadow-none">
         {/* Logo box skeleton */}
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-100/80 bg-cyan-50/70 dark:border-cyan-900/50 dark:bg-cyan-950/40">
-          <Skeleton className="h-9 w-9 rounded-xl" />
+        <div className="border-border bg-surface-subtle mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-lg border">
+          <Skeleton className="h-7 w-7 rounded-md" />
         </div>
 
         {/* Title & Subtitle skeleton */}

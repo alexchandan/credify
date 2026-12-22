@@ -4,13 +4,13 @@ import { useEffect, useState } from "react";
 import { useAuth, type AuthUser } from "@/context/AuthContext";
 import { apiRequest } from "@/lib/apiClient";
 import type { PublicLandingSummary } from "@/types/landing";
-import { CompanyMarquee } from "./CompanyMarquee";
-import { EngineeringClusters } from "./EngineeringClusters";
+import { CompanyStrip } from "./CompanyStrip";
+import { EmployerCTA } from "./EmployerCTA";
 import { FeaturedJobs } from "./FeaturedJobs";
 import { Hero } from "./Hero";
 import { LoggedInMemberHub } from "./LoggedInMemberHub";
-import { TrustMetrics } from "./TrustMetrics";
-import { TwoPathways } from "./TwoPathways";
+import { MarketplaceStats } from "./MarketplaceStats";
+import { SkillsDiscovery } from "./SkillsDiscovery";
 
 interface LandingViewProps {
   initialUser: AuthUser | null;
@@ -21,6 +21,7 @@ export function LandingView({ initialUser }: LandingViewProps) {
   const effectiveUser = clientUser || initialUser;
   const [summary, setSummary] = useState<PublicLandingSummary | null>(null);
   const [summaryLoadComplete, setSummaryLoadComplete] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const isSummaryLoading = !effectiveUser && !summaryLoadComplete;
 
   useEffect(() => {
@@ -32,10 +33,16 @@ export function LandingView({ initialUser }: LandingViewProps) {
       signal: controller.signal,
     })
       .then((result) => {
-        if (!controller.signal.aborted) setSummary(result.data);
+        if (!controller.signal.aborted) {
+          setSummary(result.data);
+          setHasError(false);
+        }
       })
       .catch(() => {
-        if (!controller.signal.aborted) setSummary(null);
+        if (!controller.signal.aborted) {
+          setSummary(null);
+          setHasError(true);
+        }
       })
       .finally(() => {
         if (!controller.signal.aborted) setSummaryLoadComplete(true);
@@ -49,25 +56,33 @@ export function LandingView({ initialUser }: LandingViewProps) {
   }
 
   return (
-    <div className="relative">
-      <Hero />
-      <CompanyMarquee
-        companies={summary?.hiringCompanies ?? []}
+    <div className="credify-landing flex-1 bg-(--landing-bg) text-(--landing-ink)">
+      <Hero
+        topSkills={summary?.topSkills ?? []}
+        remoteJobsCount={summary?.metrics.remoteJobsCount ?? null}
         isLoading={isSummaryLoading}
       />
-      <TrustMetrics
+      <MarketplaceStats
         metrics={summary?.metrics ?? null}
         isLoading={isSummaryLoading}
+        hasError={hasError}
+      />
+      <CompanyStrip
+        companies={summary?.hiringCompanies ?? []}
+        isLoading={isSummaryLoading}
+        hasError={hasError}
       />
       <FeaturedJobs
         jobs={summary?.featuredJobs ?? []}
         isLoading={isSummaryLoading}
+        hasError={hasError}
       />
-      <TwoPathways />
-      <EngineeringClusters
+      <SkillsDiscovery
         skills={summary?.topSkills ?? []}
         isLoading={isSummaryLoading}
+        hasError={hasError}
       />
+      <EmployerCTA />
     </div>
   );
 }

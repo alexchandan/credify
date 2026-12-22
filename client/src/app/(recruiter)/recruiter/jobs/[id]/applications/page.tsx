@@ -16,6 +16,9 @@ import {
   X,
   AlertCircle,
 } from "lucide-react";
+import { STATUS_DETAILS } from "@/components/applications/statusMeta";
+import { FOCUS_RING_CLASS } from "@/components/ui/buttonStyles";
+import { ModalDialog } from "@/components/ui/ModalDialog";
 import { apiRequest } from "@/lib/apiClient";
 import { getErrorMessage } from "@/lib/formErrors";
 import { JobApplicationsPipelineSkeleton } from "@/components/ui/skeletons";
@@ -24,30 +27,13 @@ import type { Application, ApplicationStatus } from "@/types/application";
 
 const PIPELINE_STAGES: { key: ApplicationStatus | "all"; label: string }[] = [
   { key: "all", label: "All Applicants" },
-  { key: "applied", label: "Applied" },
-  { key: "under_review", label: "Under Review" },
-  { key: "shortlisted", label: "Shortlisted" },
-  { key: "hired", label: "Hired" },
-  { key: "rejected", label: "Rejected" },
-  { key: "withdrawn", label: "Withdrawn" },
+  { key: "applied", label: STATUS_DETAILS.applied.label },
+  { key: "under_review", label: STATUS_DETAILS.under_review.label },
+  { key: "shortlisted", label: STATUS_DETAILS.shortlisted.label },
+  { key: "hired", label: STATUS_DETAILS.hired.label },
+  { key: "rejected", label: STATUS_DETAILS.rejected.label },
+  { key: "withdrawn", label: STATUS_DETAILS.withdrawn.label },
 ];
-
-function statusColor(status: ApplicationStatus) {
-  switch (status) {
-    case "applied":
-      return "bg-blue-50 text-blue-700 ring-1 ring-blue-600/20 dark:bg-blue-950/40 dark:text-blue-300 dark:ring-blue-500/30";
-    case "under_review":
-      return "bg-amber-50 text-amber-700 ring-1 ring-amber-600/20 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-500/30";
-    case "shortlisted":
-      return "bg-cyan-50 text-cyan-700 ring-1 ring-cyan-600/20 dark:bg-cyan-950/40 dark:text-cyan-300 dark:ring-cyan-500/30";
-    case "hired":
-      return "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-500/30";
-    case "rejected":
-      return "bg-rose-50 text-rose-700 ring-1 ring-rose-600/20 dark:bg-rose-950/40 dark:text-rose-300 dark:ring-rose-500/30";
-    case "withdrawn":
-      return "bg-slate-100 text-slate-700 ring-1 ring-slate-400/20 dark:bg-slate-800 dark:text-slate-300";
-  }
-}
 
 export default function JobApplicationsPipelinePage() {
   const { id: jobId } = useParams<{ id: string }>();
@@ -133,10 +119,10 @@ export default function JobApplicationsPipelinePage() {
         ),
       );
 
-      const formatted = newStatus.replace("_", " ");
+      const formatted = STATUS_DETAILS[newStatus].label;
       showToast(`Candidate status updated to "${formatted}".`);
     } catch (err) {
-      alert(getErrorMessage(err));
+      setError(getErrorMessage(err));
     } finally {
       setUpdatingAppId(null);
     }
@@ -168,7 +154,7 @@ export default function JobApplicationsPipelinePage() {
       {toastMsg && (
         <aside
           aria-label="Notification alert"
-          className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-between gap-2.5 rounded-xl border border-cyan-500/20 bg-cyan-600 px-4 py-3 text-xs font-semibold text-white shadow-xl shadow-cyan-950/20 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:justify-start sm:text-sm"
+          className="border-border bg-primary text-on-primary fixed inset-x-4 bottom-4 z-50 flex items-center justify-between gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold shadow-lg sm:inset-x-auto sm:right-6 sm:bottom-6 sm:justify-start sm:text-sm"
         >
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
@@ -178,7 +164,7 @@ export default function JobApplicationsPipelinePage() {
             type="button"
             onClick={() => setToastMsg(null)}
             aria-label="Dismiss alert"
-            className="ml-2 rounded-md p-1 text-cyan-200 hover:text-white sm:hidden"
+            className="text-on-primary/70 hover:text-on-primary ml-2 rounded-md p-1 sm:hidden"
           >
             <X className="h-4 w-4" />
           </button>
@@ -189,7 +175,7 @@ export default function JobApplicationsPipelinePage() {
       <div className="mb-6 flex items-center justify-between">
         <Link
           href="/recruiter/jobs"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-cyan-600 dark:text-slate-400 dark:hover:text-cyan-400"
+          className="text-muted hover:text-primary inline-flex items-center gap-1.5 text-xs font-semibold transition"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to all jobs
@@ -198,7 +184,7 @@ export default function JobApplicationsPipelinePage() {
           <Link
             href={`/jobs/${job._id}`}
             target="_blank"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 hover:text-cyan-500 dark:text-cyan-400"
+            className="text-primary decoration-primary/40 hover:decoration-primary inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-4"
           >
             View live job post
             <ExternalLink className="h-3.5 w-3.5" />
@@ -217,7 +203,7 @@ export default function JobApplicationsPipelinePage() {
       <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-700 dark:border-cyan-400/30 dark:bg-cyan-400/10 dark:text-cyan-300">
+            <div className="border-border bg-primary-container text-on-primary-container inline-flex items-center gap-2 rounded-md border px-3 py-1 text-xs font-semibold">
               <Users className="h-3.5 w-3.5" />
               Candidate Review Pipeline
             </div>
@@ -238,16 +224,16 @@ export default function JobApplicationsPipelinePage() {
               <span className="block text-2xl font-black text-slate-900 dark:text-white">
                 {applications.length}
               </span>
-              <span className="text-[11px] font-medium text-slate-500">
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
                 Total Applicants
               </span>
             </div>
             <div className="h-8 w-px bg-slate-200 dark:bg-slate-800" />
             <div className="text-center">
-              <span className="block text-2xl font-black text-cyan-600 dark:text-cyan-400">
+              <span className="text-primary block text-2xl font-bold">
                 {counts.shortlisted || 0}
               </span>
-              <span className="text-[11px] font-medium text-slate-500">
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
                 Shortlisted
               </span>
             </div>
@@ -271,10 +257,10 @@ export default function JobApplicationsPipelinePage() {
               >
                 {stage.label}
                 <span
-                  className={`py-0.2 rounded-full px-1.5 text-[10px] ${
+                  className={`rounded-full px-1.5 py-0.5 text-[11px] ${
                     isSelected
                       ? "bg-slate-700 text-slate-200 dark:bg-slate-200 dark:text-slate-800"
-                      : "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                      : "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300"
                   }`}
                 >
                   {counts[stage.key] || 0}
@@ -287,8 +273,8 @@ export default function JobApplicationsPipelinePage() {
         {/* Content Area */}
         {isLoading ? (
           <div className="mt-8 flex flex-col items-center justify-center py-16">
-            <LoaderCircle className="h-8 w-8 animate-spin text-cyan-600 dark:text-cyan-400" />
-            <p className="mt-3 text-sm text-slate-500">
+            <LoaderCircle className="text-primary h-8 w-8 animate-spin" />
+            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
               Loading candidate applications...
             </p>
           </div>
@@ -297,12 +283,12 @@ export default function JobApplicationsPipelinePage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-slate-800">
               <Users className="h-6 w-6" />
             </div>
-            <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
+            <h2 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
               {activeStage === "all"
                 ? "No applications received yet"
-                : `No applicants in "${activeStage.replace("_", " ")}" status`}
-            </h3>
-            <p className="mt-1 max-w-sm text-sm text-slate-500">
+                : `No applicants in "${STATUS_DETAILS[activeStage].label}" status`}
+            </h2>
+            <p className="mt-1 max-w-sm text-sm text-slate-500 dark:text-slate-400">
               {activeStage === "all"
                 ? "When candidates apply for this job, their resumes and credentials will appear here in real time."
                 : "Candidates moved to this status stage will show up here."}
@@ -315,6 +301,8 @@ export default function JobApplicationsPipelinePage() {
               const isUpdating = updatingAppId === app._id;
               const candidateName = candidate?.fullName || "Candidate";
               const initial = candidateName[0]?.toUpperCase() || "C";
+              const statusMeta = STATUS_DETAILS[app.status];
+              const StatusIcon = statusMeta.icon;
 
               return (
                 <div
@@ -332,23 +320,24 @@ export default function JobApplicationsPipelinePage() {
                         className="h-12 w-12 rounded-xl object-cover ring-1 ring-slate-200 dark:ring-slate-700"
                       />
                     ) : (
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-cyan-600 to-cyan-700 text-base font-bold text-white shadow-sm">
+                      <div className="bg-primary text-on-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-base font-semibold">
                         {initial}
                       </div>
                     )}
 
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                        <h2 className="text-base font-bold text-slate-900 dark:text-white">
                           {candidateName}
-                        </h4>
+                        </h2>
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${statusColor(
-                            app.status,
-                          )}`}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusMeta.className}`}
                         >
-                          <span className="h-1.5 w-1.5 rounded-full bg-current" />
-                          {app.status.replace("_", " ")}
+                          <StatusIcon
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                          {statusMeta.label}
                         </span>
                       </div>
 
@@ -358,7 +347,7 @@ export default function JobApplicationsPipelinePage() {
                         </p>
                       )}
 
-                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                         {candidate?.email && <span>{candidate.email}</span>}
                         {candidate?.location &&
                           candidate.location.length > 0 && (
@@ -405,7 +394,7 @@ export default function JobApplicationsPipelinePage() {
                         onClick={() => setViewingCoverLetter(app)}
                         className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                       >
-                        <FileText className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
+                        <FileText className="text-primary h-3.5 w-3.5" />
                         Cover Letter
                       </button>
                     )}
@@ -425,6 +414,7 @@ export default function JobApplicationsPipelinePage() {
                     {app.status !== "withdrawn" && (
                       <div className="relative inline-flex items-center">
                         <select
+                          aria-label={`Application status for ${candidateName}`}
                           disabled={isUpdating}
                           value={app.status}
                           onChange={(e) =>
@@ -433,16 +423,26 @@ export default function JobApplicationsPipelinePage() {
                               e.target.value as ApplicationStatus,
                             )
                           }
-                          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                          className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 rounded-lg border px-3 py-2 text-xs font-semibold transition outline-none focus:ring-2 disabled:opacity-50"
                         >
-                          <option value="applied">Applied</option>
-                          <option value="under_review">Under Review</option>
-                          <option value="shortlisted">Shortlisted</option>
-                          <option value="hired">Hired</option>
-                          <option value="rejected">Rejected</option>
+                          <option value="applied">
+                            {STATUS_DETAILS.applied.label}
+                          </option>
+                          <option value="under_review">
+                            {STATUS_DETAILS.under_review.label}
+                          </option>
+                          <option value="shortlisted">
+                            {STATUS_DETAILS.shortlisted.label}
+                          </option>
+                          <option value="hired">
+                            {STATUS_DETAILS.hired.label}
+                          </option>
+                          <option value="rejected">
+                            {STATUS_DETAILS.rejected.label}
+                          </option>
                         </select>
                         {isUpdating && (
-                          <LoaderCircle className="absolute right-2 h-3.5 w-3.5 animate-spin text-cyan-600" />
+                          <LoaderCircle className="text-primary absolute right-2 h-3.5 w-3.5 animate-spin" />
                         )}
                       </div>
                     )}
@@ -455,27 +455,31 @@ export default function JobApplicationsPipelinePage() {
       </div>
 
       {/* Cover Letter Modal */}
-      {viewingCoverLetter && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
-        >
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <ModalDialog
+        isOpen={Boolean(viewingCoverLetter)}
+        onClose={() => setViewingCoverLetter(null)}
+        labelledBy="recruiter-cover-letter-title"
+      >
+        {viewingCoverLetter && (
+          <div className="p-6">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <FileText className="h-5 w-5 text-cyan-600" />
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <FileText className="text-primary h-5 w-5" aria-hidden="true" />
+                <h2
+                  id="recruiter-cover-letter-title"
+                  className="text-base font-bold text-slate-900 dark:text-white"
+                >
                   Cover Letter &bull;{" "}
                   {viewingCoverLetter.candidate?.fullName || "Candidate"}
-                </h3>
+                </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setViewingCoverLetter(null)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                aria-label="Close cover letter"
+                className={`flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 ${FOCUS_RING_CLASS}`}
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -488,15 +492,16 @@ export default function JobApplicationsPipelinePage() {
             <div className="mt-6 flex justify-end">
               <button
                 type="button"
+                autoFocus
                 onClick={() => setViewingCoverLetter(null)}
-                className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
+                className={`min-h-10 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100 ${FOCUS_RING_CLASS}`}
               >
                 Close
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </ModalDialog>
     </div>
   );
 }

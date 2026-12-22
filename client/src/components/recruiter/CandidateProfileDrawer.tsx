@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import {
   X,
   MapPin,
@@ -17,6 +16,8 @@ import {
   ExternalLink,
 } from "lucide-react";
 import Image from "next/image";
+import { FOCUS_RING_CLASS } from "@/components/ui/buttonStyles";
+import { ModalDialog } from "@/components/ui/ModalDialog";
 import type { CandidateProfile } from "@/types/candidate";
 import { AVAILABILITY_OPTIONS } from "@/types/candidate";
 
@@ -37,33 +38,10 @@ export function CandidateProfileDrawer({
   savedNote = "",
   onOpenSaveModal,
 }: CandidateProfileDrawerProps) {
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape" && isOpen) {
-        onClose();
-      }
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
-
-  // Lock body scroll when drawer is open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
-
-  if (!isOpen || !candidate) return null;
-
-  const availabilityLabel =
-    AVAILABILITY_OPTIONS.find((opt) => opt.value === candidate.availability)
-      ?.label ?? "Available";
+  const availabilityLabel = candidate
+    ? (AVAILABILITY_OPTIONS.find((opt) => opt.value === candidate.availability)
+        ?.label ?? "Available")
+    : "Available";
 
   const availabilityColorMap: Record<string, string> = {
     immediate:
@@ -76,45 +54,43 @@ export function CandidateProfileDrawer({
       "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700",
   };
 
-  const initials = candidate.fullName
-    .split(/\s+/)
-    .map((n) => n[0])
-    .join("")
-    .substring(0, 2)
-    .toUpperCase();
+  const initials = candidate
+    ? candidate.fullName
+        .split(/\s+/)
+        .map((n) => n[0])
+        .join("")
+        .substring(0, 2)
+        .toUpperCase()
+    : "";
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="candidate-drawer-title"
-      className="fixed inset-0 z-50 overflow-hidden bg-slate-950/60 backdrop-blur-xs transition-opacity duration-300"
+    <ModalDialog
+      isOpen={isOpen && Boolean(candidate)}
+      onClose={onClose}
+      labelledBy="candidate-drawer-title"
+      variant="drawer"
     >
-      <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
-
-      <div className="fixed inset-y-0 right-0 flex max-w-full pl-6 sm:pl-10">
-        <aside
-          className="relative w-screen max-w-2xl transform overflow-y-auto bg-white shadow-2xl transition duration-300 ease-in-out dark:bg-slate-900"
-          onClick={(e) => e.stopPropagation()}
-        >
+      {candidate ? (
+        <aside className="relative min-h-full bg-white dark:bg-slate-900">
           {/* Top Header sticky bar */}
-          <div className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200/80 bg-white/95 px-6 py-4 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
-            <span className="text-xs font-bold tracking-wider text-cyan-600 uppercase dark:text-cyan-400">
+          <div className="border-border bg-surface sticky top-0 z-20 flex items-center justify-between border-b px-6 py-4">
+            <span className="text-primary text-xs font-semibold tracking-wider uppercase">
               Candidate Profile
             </span>
             <button
               type="button"
+              autoFocus
               onClick={onClose}
-              className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              className={`flex h-10 w-10 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white ${FOCUS_RING_CLASS}`}
               aria-label="Close profile drawer"
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
           <div className="space-y-8 p-6 sm:p-8">
             {/* Identity & Actions Card */}
-            <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-linear-to-b from-slate-50 to-white p-6 dark:border-slate-800 dark:from-slate-950 dark:to-slate-900">
+            <div className="border-border bg-background relative overflow-hidden rounded-2xl border p-6">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex items-start gap-4">
                   {candidate.avatarUrl ? (
@@ -127,7 +103,7 @@ export function CandidateProfileDrawer({
                       />
                     </div>
                   ) : (
-                    <div className="flex h-18 w-18 shrink-0 items-center justify-center rounded-2xl bg-linear-to-tr from-cyan-600 to-blue-600 text-xl font-bold text-white shadow-md">
+                    <div className="bg-primary text-on-primary flex h-18 w-18 shrink-0 items-center justify-center rounded-xl text-xl font-semibold">
                       {initials}
                     </div>
                   )}
@@ -187,7 +163,7 @@ export function CandidateProfileDrawer({
                       href={candidate.resumeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-linear-to-r from-cyan-600 to-blue-600 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:from-cyan-500 hover:to-blue-500"
+                      className="bg-primary text-on-primary hover:bg-primary-hover inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       View Resume
@@ -205,7 +181,7 @@ export function CandidateProfileDrawer({
                       href={candidate.socialLinks.portfolio}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-cyan-600 dark:text-slate-400 dark:hover:text-cyan-400"
+                      className="text-muted hover:text-primary inline-flex items-center gap-1 text-xs font-medium"
                     >
                       <Globe className="h-3.5 w-3.5" /> Portfolio
                     </a>
@@ -225,7 +201,7 @@ export function CandidateProfileDrawer({
                       href={candidate.socialLinks.linkedIn}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400"
+                      className="text-muted hover:text-primary inline-flex items-center gap-1 text-xs font-medium"
                     >
                       <Link2 className="h-3.5 w-3.5" /> LinkedIn
                     </a>
@@ -235,7 +211,7 @@ export function CandidateProfileDrawer({
                       href={candidate.socialLinks.twitter}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-sky-500 dark:text-slate-400 dark:hover:text-sky-400"
+                      className="text-muted hover:text-primary inline-flex items-center gap-1 text-xs font-medium"
                     >
                       <Link2 className="h-3.5 w-3.5" /> Twitter
                     </a>
@@ -295,25 +271,25 @@ export function CandidateProfileDrawer({
             {candidate.experience && candidate.experience.length > 0 && (
               <section>
                 <div className="flex items-center gap-2">
-                  <Briefcase className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
-                  <h3 className="text-sm font-bold text-slate-950 dark:text-white">
+                  <Briefcase className="text-primary h-4 w-4" />
+                  <h3 className="text-foreground text-sm font-bold">
                     Work Experience
                   </h3>
                 </div>
-                <div className="mt-4 space-y-4 border-l-2 border-slate-200 pl-4 dark:border-slate-800">
+                <div className="border-border mt-4 space-y-4 border-l-2 pl-4">
                   {candidate.experience.map((exp, idx) => (
                     <div key={idx} className="relative">
-                      <div className="absolute top-1.5 -left-[21px] h-2.5 w-2.5 rounded-full border-2 border-white bg-cyan-600 dark:border-slate-900 dark:bg-cyan-400" />
+                      <div className="border-surface bg-primary absolute top-1.5 -left-[21px] h-2.5 w-2.5 rounded-full border-2" />
                       <div className="flex flex-wrap items-center justify-between gap-1">
-                        <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                        <h4 className="text-foreground text-sm font-semibold">
                           {exp.title}
                         </h4>
-                        <span className="text-xs text-slate-400">
+                        <span className="text-muted text-xs">
                           {exp.startDate} -{" "}
                           {exp.isCurrent ? "Present" : (exp.endDate ?? "N/A")}
                         </span>
                       </div>
-                      <p className="text-xs font-medium text-cyan-700 dark:text-cyan-300">
+                      <p className="text-primary text-xs font-medium">
                         {exp.company}
                       </p>
                       {exp.description && (
@@ -401,7 +377,7 @@ export function CandidateProfileDrawer({
                           {edu.degree}{" "}
                           {edu.fieldOfStudy ? `in ${edu.fieldOfStudy}` : ""}
                         </h4>
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-slate-600 dark:text-slate-400">
                           {edu.startDate} - {edu.endDate ?? "Present"}
                         </span>
                       </div>
@@ -444,7 +420,7 @@ export function CandidateProfileDrawer({
               )}
           </div>
         </aside>
-      </div>
-    </div>
+      ) : null}
+    </ModalDialog>
   );
 }

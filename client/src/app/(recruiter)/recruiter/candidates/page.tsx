@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useTransition } from "react";
+import { Suspense, useState, useEffect, useTransition } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Search,
   MapPin,
@@ -48,13 +49,20 @@ const AVAILABILITY_FILTER_OPTIONS: {
   { value: "within_one_month", label: "1 Month Notice" },
 ];
 
-export default function RecruiterCandidatesPage() {
+function RecruiterCandidatesContent() {
+  const searchParams = useSearchParams();
   const [, startTransition] = useTransition();
 
   // Search & Filter State
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedSkill, setSelectedSkill] = useState("");
-  const [selectedLocation, setSelectedLocation] = useState("");
+  const [searchTerm, setSearchTerm] = useState(
+    () => searchParams.get("q") ?? "",
+  );
+  const [selectedSkill, setSelectedSkill] = useState(
+    () => searchParams.get("skill") ?? "",
+  );
+  const [selectedLocation, setSelectedLocation] = useState(
+    () => searchParams.get("location") ?? "",
+  );
   const [selectedAvailability, setSelectedAvailability] = useState<
     Availability | "all"
   >("all");
@@ -257,15 +265,15 @@ export default function RecruiterCandidatesPage() {
   return (
     <div className="flex flex-1 flex-col bg-slate-50/70 dark:bg-slate-950">
       {/* Header Banner */}
-      <section className="border-b border-slate-200/80 bg-white px-4 py-10 sm:px-6 dark:border-slate-800 dark:bg-slate-900/60">
-        <div className="mx-auto max-w-6xl">
+      <section className="border-b border-slate-200/80 bg-white px-4 py-10 sm:px-6 lg:px-8 dark:border-slate-800 dark:bg-slate-900/60">
+        <div className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 dark:bg-cyan-950/60 dark:text-cyan-400">
+                <span className="border-border bg-primary-container text-primary flex h-8 w-8 items-center justify-center rounded-lg border">
                   <Users className="h-4 w-4" />
                 </span>
-                <span className="text-xs font-bold tracking-wider text-cyan-600 uppercase dark:text-cyan-400">
+                <span className="text-primary text-xs font-semibold tracking-wider uppercase">
                   Talent Sourcing
                 </span>
               </div>
@@ -292,50 +300,63 @@ export default function RecruiterCandidatesPage() {
             <div className="grid gap-3 md:grid-cols-12">
               {/* Keyword / Name Search */}
               <div className="relative md:col-span-5">
-                <Search className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-slate-400" />
+                <Search
+                  className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-slate-500 dark:text-slate-400"
+                  aria-hidden="true"
+                />
                 <input
                   type="text"
+                  aria-label="Search candidates by title, name, or keywords"
                   value={searchTerm}
                   onChange={(e) => {
                     setSearchTerm(e.target.value);
                     setPage(1);
                   }}
                   placeholder="Search by title, name, or keywords..."
-                  className="w-full rounded-2xl border border-slate-200 bg-white py-2.5 pr-3.5 pl-10 text-sm text-slate-900 transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-3 focus:ring-cyan-500/15 focus:outline-hidden dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-cyan-400"
+                  className="border-border-strong bg-surface text-foreground placeholder:text-muted focus:border-primary focus:ring-primary/20 w-full rounded-xl border py-2.5 pr-10 pl-10 text-sm transition focus:ring-2 focus:outline-hidden"
                 />
                 {searchTerm && (
                   <button
                     type="button"
+                    aria-label="Clear search query"
                     onClick={() => {
                       setSearchTerm("");
                       setPage(1);
                     }}
-                    className="absolute top-3 right-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="absolute top-1.5 right-1.5 flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                   >
-                    <X className="h-4 w-4" />
+                    <X className="h-4 w-4" aria-hidden="true" />
                   </button>
                 )}
               </div>
 
               {/* Location Input */}
               <div className="relative md:col-span-4">
-                <MapPin className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-slate-400" />
+                <MapPin
+                  className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-slate-500 dark:text-slate-400"
+                  aria-hidden="true"
+                />
                 <input
                   type="text"
+                  aria-label="Filter candidates by location"
                   value={selectedLocation}
                   onChange={(e) => {
                     setSelectedLocation(e.target.value);
                     setPage(1);
                   }}
                   placeholder="Location (e.g. Remote, Berlin, SF)"
-                  className="w-full rounded-2xl border border-slate-200 bg-white py-2.5 pr-3.5 pl-10 text-sm text-slate-900 transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-3 focus:ring-cyan-500/15 focus:outline-hidden dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-cyan-400"
+                  className="border-border-strong bg-surface text-foreground placeholder:text-muted focus:border-primary focus:ring-primary/20 w-full rounded-xl border py-2.5 pr-3.5 pl-10 text-sm transition focus:ring-2 focus:outline-hidden"
                 />
               </div>
 
               {/* Availability Dropdown */}
               <div className="relative md:col-span-3">
-                <Clock className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-slate-400" />
+                <Clock
+                  className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-slate-500 dark:text-slate-400"
+                  aria-hidden="true"
+                />
                 <select
+                  aria-label="Filter candidates by availability"
                   value={selectedAvailability}
                   onChange={(e) => {
                     setSelectedAvailability(
@@ -343,7 +364,7 @@ export default function RecruiterCandidatesPage() {
                     );
                     setPage(1);
                   }}
-                  className="w-full appearance-none rounded-2xl border border-slate-200 bg-white py-2.5 pr-8 pl-10 text-sm text-slate-900 transition focus:border-cyan-500 focus:ring-3 focus:ring-cyan-500/15 focus:outline-hidden dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:focus:border-cyan-400"
+                  className="border-border-strong bg-surface text-foreground focus:border-primary focus:ring-primary/20 w-full appearance-none rounded-xl border py-2.5 pr-8 pl-10 text-sm transition focus:ring-2 focus:outline-hidden"
                 >
                   {AVAILABILITY_FILTER_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -356,8 +377,9 @@ export default function RecruiterCandidatesPage() {
 
             {/* Quick Skills Filter Bar */}
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200/60 pt-2 dark:border-slate-800/80">
-              <span className="flex items-center gap-1 text-[11px] font-semibold text-slate-400 uppercase">
-                <Sparkles className="h-3 w-3 text-cyan-500" /> Top Skills:
+              <span className="flex items-center gap-1 text-xs font-semibold text-slate-600 uppercase dark:text-slate-400">
+                <Sparkles className="text-primary h-3 w-3" aria-hidden="true" />{" "}
+                Top Skills:
               </span>
               {POPULAR_SKILLS.map((skill) => {
                 const isSelected =
@@ -370,10 +392,10 @@ export default function RecruiterCandidatesPage() {
                       setSelectedSkill(isSelected ? "" : skill);
                       setPage(1);
                     }}
-                    className={`rounded-xl px-2.5 py-1 text-xs font-medium transition ${
+                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                       isSelected
-                        ? "bg-cyan-600 text-white shadow-xs dark:bg-cyan-500"
-                        : "border border-slate-200 bg-white text-slate-600 hover:border-cyan-300 hover:text-cyan-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-cyan-800 dark:hover:text-cyan-300"
+                        ? "bg-primary text-on-primary"
+                        : "border-border-strong bg-surface text-muted hover:border-primary hover:bg-primary-container hover:text-on-primary-container border"
                     }`}
                   >
                     {skill}
@@ -396,7 +418,7 @@ export default function RecruiterCandidatesPage() {
       </section>
 
       {/* Main Results Section */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+      <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Results count & status header */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -406,14 +428,14 @@ export default function RecruiterCandidatesPage() {
                 : `${totalCount} Candidate${totalCount === 1 ? "" : "s"} Found`}
             </h2>
             {isFilterActive && !loading && (
-              <span className="rounded-full bg-cyan-50 px-2.5 py-0.5 text-xs font-medium text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300">
+              <span className="bg-primary-container text-on-primary-container rounded-md px-2.5 py-0.5 text-xs font-medium">
                 Filtered
               </span>
             )}
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="text-xs text-slate-400">
+            <div className="text-xs text-slate-600 dark:text-slate-400">
               Page {page} of {totalPages || 1}
             </div>
 
@@ -423,26 +445,28 @@ export default function RecruiterCandidatesPage() {
                 onClick={() => setViewMode("list")}
                 title="List view"
                 aria-label="List view"
-                className={`rounded-lg p-1.5 transition ${
+                aria-pressed={viewMode === "list"}
+                className={`flex h-9 w-9 items-center justify-center rounded-lg transition ${
                   viewMode === "list"
-                    ? "bg-cyan-50 text-cyan-700 shadow-xs dark:bg-cyan-950/60 dark:text-cyan-400"
-                    : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                    ? "bg-primary text-on-primary"
+                    : "text-muted hover:text-foreground"
                 }`}
               >
-                <List className="h-4 w-4" />
+                <List className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
                 title="Grid view"
                 aria-label="Grid view"
-                className={`rounded-lg p-1.5 transition ${
+                aria-pressed={viewMode === "grid"}
+                className={`flex h-9 w-9 items-center justify-center rounded-lg transition ${
                   viewMode === "grid"
-                    ? "bg-cyan-50 text-cyan-700 shadow-xs dark:bg-cyan-950/60 dark:text-cyan-400"
-                    : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                    ? "bg-primary text-on-primary"
+                    : "text-muted hover:text-foreground"
                 }`}
               >
-                <LayoutGrid className="h-4 w-4" />
+                <LayoutGrid className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -461,7 +485,7 @@ export default function RecruiterCandidatesPage() {
         ) : candidates.length === 0 ? (
           /* Empty State */
           <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900/40">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
+            <div className="bg-surface-subtle text-muted flex h-14 w-14 items-center justify-center rounded-2xl">
               <Filter className="h-7 w-7" />
             </div>
             <h3 className="mt-4 text-lg font-bold text-slate-950 dark:text-white">
@@ -579,5 +603,13 @@ export default function RecruiterCandidatesPage() {
         />
       )}
     </div>
+  );
+}
+
+export default function RecruiterCandidatesPage() {
+  return (
+    <Suspense fallback={<CandidateBoardSkeleton />}>
+      <RecruiterCandidatesContent />
+    </Suspense>
   );
 }

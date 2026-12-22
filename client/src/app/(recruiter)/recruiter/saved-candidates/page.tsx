@@ -139,8 +139,8 @@ export default function RecruiterSavedCandidatesPage() {
   return (
     <div className="flex flex-1 flex-col bg-slate-50/70 dark:bg-slate-950">
       {/* Header section */}
-      <section className="border-b border-slate-200/80 bg-white px-4 py-10 sm:px-6 dark:border-slate-800 dark:bg-slate-900/60">
-        <div className="mx-auto max-w-6xl">
+      <section className="border-b border-slate-200/80 bg-white px-4 py-10 sm:px-6 lg:px-8 dark:border-slate-800 dark:bg-slate-900/60">
+        <div className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
@@ -162,9 +162,9 @@ export default function RecruiterSavedCandidatesPage() {
 
             <Link
               href="/recruiter/candidates"
-              className="inline-flex items-center gap-2 rounded-2xl bg-linear-to-r from-cyan-600 to-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:from-cyan-500 hover:to-blue-500"
+              className="bg-primary text-on-primary hover:bg-primary-hover inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition"
             >
-              <Users className="h-4 w-4" />
+              <Users className="h-4 w-4" aria-hidden="true" />
               Source More Talent
             </Link>
           </div>
@@ -173,13 +173,17 @@ export default function RecruiterSavedCandidatesPage() {
           {savedCandidates.length > 0 && (
             <div className="mt-8 max-w-md">
               <div className="relative">
-                <Search className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-slate-400" />
+                <Search
+                  className="pointer-events-none absolute top-3.5 left-3.5 h-4 w-4 text-slate-500 dark:text-slate-400"
+                  aria-hidden="true"
+                />
                 <input
                   type="text"
+                  aria-label="Filter saved candidates by name, skill, or note"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Filter saved by name, skill, or note..."
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 py-2.5 pr-3.5 pl-10 text-sm text-slate-900 transition placeholder:text-slate-400 focus:border-cyan-500 focus:bg-white focus:ring-3 focus:ring-cyan-500/15 focus:outline-hidden dark:border-slate-800 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-cyan-400"
+                  className="border-border-strong bg-surface text-foreground placeholder:text-muted focus:border-primary focus:ring-primary/20 w-full rounded-xl border py-2.5 pr-3.5 pl-10 text-sm transition focus:ring-2 focus:outline-hidden"
                 />
               </div>
             </div>
@@ -188,7 +192,7 @@ export default function RecruiterSavedCandidatesPage() {
       </section>
 
       {/* Main Content */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+      <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <h2 className="text-base font-bold text-slate-950 dark:text-white">
@@ -227,11 +231,11 @@ export default function RecruiterSavedCandidatesPage() {
             </p>
             <Link
               href="/recruiter/candidates"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-cyan-600 to-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:from-cyan-500 hover:to-blue-500"
+              className="bg-primary text-on-primary hover:bg-primary-hover mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition"
             >
-              <Sparkles className="h-4 w-4" />
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
               Discover Talent
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         ) : filteredList.length === 0 ? (
@@ -243,7 +247,7 @@ export default function RecruiterSavedCandidatesPage() {
             <button
               type="button"
               onClick={() => setSearchTerm("")}
-              className="mt-3 text-xs font-semibold text-cyan-600 hover:underline dark:text-cyan-400"
+              className="text-primary mt-3 text-xs font-semibold underline underline-offset-4"
             >
               Clear filter
             </button>
@@ -285,7 +289,7 @@ export default function RecruiterSavedCandidatesPage() {
                         />
                       </div>
                     ) : (
-                      <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-linear-to-tr from-cyan-600 to-blue-600 text-base font-bold text-white shadow-xs">
+                      <div className="bg-primary text-on-primary flex h-13 w-13 shrink-0 items-center justify-center rounded-xl text-base font-semibold">
                         {initials}
                       </div>
                     )}
@@ -299,7 +303,7 @@ export default function RecruiterSavedCandidatesPage() {
                               setIsDrawerOpen(true);
                             }
                           }}
-                          className="cursor-pointer text-base font-bold text-slate-950 transition hover:text-cyan-600 dark:text-white dark:hover:text-cyan-400"
+                          className="text-foreground hover:text-primary cursor-pointer text-base font-semibold underline-offset-4 transition hover:underline"
                         >
                           {cand?.fullName ?? "Unknown Candidate"}
                         </h3>
@@ -326,7 +330,7 @@ export default function RecruiterSavedCandidatesPage() {
                       <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                         {cand?.experience?.[0] && (
                           <div className="flex items-center gap-1.5">
-                            <Briefcase className="h-3.5 w-3.5 shrink-0 text-cyan-600 dark:text-cyan-400" />
+                            <Briefcase className="text-primary h-3.5 w-3.5 shrink-0" />
                             <span className="line-clamp-1">
                               <span className="font-semibold text-slate-900 dark:text-white">
                                 {cand.experience[0].title}
@@ -339,7 +343,7 @@ export default function RecruiterSavedCandidatesPage() {
                         {cand?.skills && cand.skills.length > 0 && (
                           <div className="flex flex-wrap items-center gap-1.5">
                             {cand.experience?.[0] && (
-                              <span className="hidden text-slate-300 sm:inline dark:text-slate-700">
+                              <span className="text-muted hidden sm:inline">
                                 •
                               </span>
                             )}
@@ -395,7 +399,7 @@ export default function RecruiterSavedCandidatesPage() {
                         href={cand.resumeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-cyan-300 hover:bg-cyan-50/50 hover:text-cyan-700 dark:border-slate-800 dark:text-slate-400 dark:hover:border-cyan-800 dark:hover:bg-cyan-950/40 dark:hover:text-cyan-300"
+                        className="border-border-strong bg-surface text-foreground hover:border-primary hover:bg-primary-container hover:text-on-primary-container inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-medium transition"
                       >
                         <FileText className="h-3.5 w-3.5" />
                         Resume
