@@ -34,33 +34,33 @@
 }
 
 :root.dark {
-  /* Credify — Editorial Recruitment System (Dark Mode) */
-  --background: #191d17;
-  --foreground: #f6f5ef;
-  --surface: #191d17;
-  --surface-elevated: #252923;
-  --surface-subtle: #2e322b;
-  --primary: #82b6a0;
-  --primary-hover: #9dd2bb;
-  --on-primary: #002116;
-  --primary-container: #1b4f3e;
-  --on-primary-container: #e5ede6;
-  --secondary: #e89877;
-  --on-secondary: #370e00;
-  --text: #f6f5ef;
-  --muted: #a9aca4;
-  --border: #404944;
-  --border-strong: #58605c;
-  --error: #ffb4ab;
-  --on-error: #690005;
+  /* Credify — Deep Charcoal Dark Mode with Forest Green */
+  --background: #121211;
+  --foreground: #f5f5f4;
+  --surface: #121211;
+  --surface-elevated: #1c1b1a;
+  --surface-subtle: #262523;
+  --primary: #2f7a5d;
+  --primary-hover: #3a8f6f;
+  --on-primary: #ffffff;
+  --primary-container: #163328;
+  --on-primary-container: #d2ebe0;
+  --secondary: #e09170;
+  --on-secondary: #121211;
+  --text: #f5f5f4;
+  --muted: #b8b3ac;
+  --border: #2e2d2a;
+  --border-strong: #4a4742;
+  --error: #f87171;
+  --on-error: #121211;
 
   --accent: var(--primary);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
-  --color-primary-active: #6da38d;
-  --color-primary-light: rgba(130, 182, 160, 0.16);
+  --color-primary-active: #246149;
+  --color-primary-light: rgba(47, 122, 93, 0.2);
 
-  accent-color: #82b6a0;
+  accent-color: #2f7a5d;
   color-scheme: dark;
 }
 
@@ -95,10 +95,10 @@
   --color-slate-400: #a9aca4;
   --color-slate-500: #686b64;
   --color-slate-600: #58605c;
-  --color-slate-700: #404944;
-  --color-slate-800: #2e322b;
-  --color-slate-900: #252923;
-  --color-slate-950: #191d17;
+  --color-slate-700: #33312e;
+  --color-slate-800: #262523;
+  --color-slate-900: #1c1b1a;
+  --color-slate-950: #121211;
 }
 
 ::selection {
@@ -107,8 +107,8 @@
 }
 
 :root.dark ::selection {
-  background-color: rgba(130, 182, 160, 0.25);
-  color: #f6f5ef;
+  background-color: rgba(47, 122, 93, 0.3);
+  color: #f5f5f4;
 }
 
 /* Scoped Editorial Tokens for Public Landing */
@@ -129,9 +129,9 @@
 }
 
 :root.dark .credify-landing {
-  --landing-cta-bg: #252923;
-  --landing-cta-ink: #f6f5ef;
-  --landing-cta-muted: #a9aca4;
+  --landing-cta-bg: #1c1b1a;
+  --landing-cta-ink: #f5f5f4;
+  --landing-cta-muted: #b8b3ac;
 }
 
 .credify-landing ::selection {
@@ -140,8 +140,8 @@
 }
 
 :root.dark .credify-landing ::selection {
-  background-color: rgba(130, 182, 160, 0.25);
-  color: #f6f5ef;
+  background-color: rgba(47, 122, 93, 0.3);
+  color: #f5f5f4;
 }
 
 body {
@@ -180,7 +180,7 @@ body {
 
   :root.dark select option,
   :root.dark select optgroup {
-    background-color: #252923;
-    color: #f6f5ef;
+    background-color: #1c1b1a;
+    color: #f5f5f4;
   }
 }
