@@ -2,7 +2,7 @@ import express from "express";
 import type { Express } from "express";
 import type { Request, Response } from "express";
 
-import helmet from "helmet";
+import * as helmet from "helmet";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { mongoSanitize } from "./middlewares/mongoSanitize.js";
@@ -48,7 +48,7 @@ app.use(
 );
 
 // Security
-app.use(helmet());
+app.use(helmet.default());
 
 app.use(
   cors({
