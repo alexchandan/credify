@@ -18,7 +18,7 @@ const themeScript = [
   'document.documentElement.classList.toggle("dark", isDark);',
   'document.documentElement.style.colorScheme = isDark ? "dark" : "light";',
   "const themeMeta = document.querySelector('meta[name=\"theme-color\"]');",
-  'if (themeMeta) themeMeta.setAttribute("content", isDark ? "#191D17" : "#F6F5EF");',
+  'if (themeMeta) themeMeta.setAttribute("content", isDark ? "#121211" : "#F6F5EF");',
   "} catch {}",
   "})();",
 ].join("");
@@ -26,7 +26,7 @@ const themeScript = [
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F6F5EF" },
-    { media: "(prefers-color-scheme: dark)", color: "#191D17" },
+    { media: "(prefers-color-scheme: dark)", color: "#121211" },
   ],
 };
 
