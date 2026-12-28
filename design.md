@@ -67,20 +67,20 @@ Credify uses an editorial recruitment visual system pairing **Forest Green** (`#
 
 All UI colors flow from semantic CSS custom properties and Tailwind `@theme inline` tokens in [globals.css](file:///home/chandan/Desktop/Project/Credify/client/src/app/globals.css):
 
-| Token | Light | Dark | Tailwind Utility | Usage |
-| :--- | :--- | :--- | :--- | :--- |
-| `--background` | `#F6F5EF` | `#191D17` | `bg-background` | Main page ground |
-| `--surface-elevated` | `#FFFFFF` | `#252923` | `bg-surface` | Navigation bars, cards, inputs, modals |
-| `--surface-subtle` | `#EFF2E8` | `#2E322B` | `bg-surface-subtle` | Recessed containers, skeleton fills |
-| `--primary` | `#285B49` | `#82B6A0` | `bg-primary` / `text-primary` | Primary CTAs, active nav, focus rings, brand mark |
-| `--primary-hover` | `#1B4F3E` | `#9DD2BB` | `hover:bg-primary-hover` | Primary action hover |
-| `--primary-container` | `#E5EDE6` | `#1B4F3E` | `bg-primary-container` | Selected chips, subtle callouts, icon containers |
-| `--on-primary-container` | `#1B4F3E` | `#E5EDE6` | `text-on-primary-container` | Text on sage containers |
-| `--secondary` | `#C77C5D` | `#E89877` | `text-secondary` | Rationed small indicators (required markers, accents) |
-| `--foreground` | `#252923` | `#F6F5EF` | `text-foreground` | Primary copy & headings |
-| `--muted` | `#686B64` | `#A9ACA4` | `text-muted` | Supporting metadata & timestamps |
-| `--border` | `#E5E4DC` | `#404944` | `border-border` | 1px structural borders & dividers |
-| `--border-strong` | `#C4C8BF` | `#58605C` | `border-border-strong` | Input & secondary button borders |
+| Token                    | Light     | Dark      | Tailwind Utility              | Usage                                                 |
+| :----------------------- | :-------- | :-------- | :---------------------------- | :---------------------------------------------------- |
+| `--background`           | `#F6F5EF` | `#191D17` | `bg-background`               | Main page ground                                      |
+| `--surface-elevated`     | `#FFFFFF` | `#252923` | `bg-surface`                  | Navigation bars, cards, inputs, modals                |
+| `--surface-subtle`       | `#EFF2E8` | `#2E322B` | `bg-surface-subtle`           | Recessed containers, skeleton fills                   |
+| `--primary`              | `#285B49` | `#82B6A0` | `bg-primary` / `text-primary` | Primary CTAs, active nav, focus rings, brand mark     |
+| `--primary-hover`        | `#1B4F3E` | `#9DD2BB` | `hover:bg-primary-hover`      | Primary action hover                                  |
+| `--primary-container`    | `#E5EDE6` | `#1B4F3E` | `bg-primary-container`        | Selected chips, subtle callouts, icon containers      |
+| `--on-primary-container` | `#1B4F3E` | `#E5EDE6` | `text-on-primary-container`   | Text on sage containers                               |
+| `--secondary`            | `#C77C5D` | `#E89877` | `text-secondary`              | Rationed small indicators (required markers, accents) |
+| `--foreground`           | `#252923` | `#F6F5EF` | `text-foreground`             | Primary copy & headings                               |
+| `--muted`                | `#686B64` | `#A9ACA4` | `text-muted`                  | Supporting metadata & timestamps                      |
+| `--border`               | `#E5E4DC` | `#404944` | `border-border`               | 1px structural borders & dividers                     |
+| `--border-strong`        | `#C4C8BF` | `#58605C` | `border-border-strong`        | Input & secondary button borders                      |
 
 ---
 
