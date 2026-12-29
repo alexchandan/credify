@@ -1,0 +1,132 @@
+name: Deploy Credify Backend
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "server/**"
+      - "client/package.json"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/deploy-backend.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: credify-backend-production
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAME: ghcr.io/alexchandan/credify
+
+jobs:
+  build-and-deploy:
+    name: Build and deploy backend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: server/Dockerfile
+          push: true
+          build-args: |
+            PNPM_VERSION=12.11.2
+          tags: |
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
+            ${{ env.IMAGE_NAME }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Deploy image to EC2 and verify health
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          IMAGE: ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+          EC2_ENV_FILE: ${{ secrets.EC2_ENV_FILE }}
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: ${{ secrets.EC2_SSH_PORT || '22' }}
+          envs: IMAGE,GHCR_TOKEN,GHCR_USER,EC2_ENV_FILE
+          script: |
+            set -eu
+
+            CONTAINER="credify-backend"
+
+            if [ -z "${EC2_ENV_FILE:-}" ] || [ ! -f "$EC2_ENV_FILE" ]; then
+              echo "ERROR: EC2_ENV_FILE is missing or does not point to a readable file on EC2."
+              exit 1
+            fi
+
+            echo "$GHCR_TOKEN" | docker login ghcr.io --username "$GHCR_USER" --password-stdin
+            docker pull "$IMAGE"
+
+            OLD_IMAGE=""
+            if docker inspect "$CONTAINER" >/dev/null 2>&1; then
+              OLD_IMAGE="$(docker inspect --format='{{.Image}}' "$CONTAINER")"
+              docker tag "$OLD_IMAGE" credify-backend:rollback
+              docker stop "$CONTAINER" || true
+              docker rm "$CONTAINER" || true
+            fi
+
+            docker run -d \
+              --name "$CONTAINER" \
+              --restart unless-stopped \
+              --env-file "$EC2_ENV_FILE" \
+              -p 127.0.0.1:5000:5000 \
+              "$IMAGE"
+
+            ATTEMPT=0
+            HEALTH="starting"
+            while [ "$ATTEMPT" -lt 30 ]; do
+              HEALTH="$(docker inspect --format='{{.State.Health.Status}}' "$CONTAINER" 2>/dev/null || echo missing)"
+              if [ "$HEALTH" = "healthy" ]; then
+                echo "Deployment successful: $IMAGE"
+                exit 0
+              fi
+              if [ "$HEALTH" = "unhealthy" ] || [ "$HEALTH" = "missing" ]; then
+                break
+              fi
+              ATTEMPT=$((ATTEMPT + 1))
+              sleep 5
+            done
+
+            echo "ERROR: New container did not become healthy. Recent logs:"
+            docker logs --tail 100 "$CONTAINER" || true
+            docker stop "$CONTAINER" || true
+            docker rm "$CONTAINER" || true
+
+            if [ -n "$OLD_IMAGE" ]; then
+              echo "Rolling back to the previous image..."
+              docker run -d \
+                --name "$CONTAINER" \
+                --restart unless-stopped \
+                --env-file "$EC2_ENV_FILE" \
+                -p 127.0.0.1:5000:5000 \
+                "$OLD_IMAGE"
+              echo "Rollback container started. Check its health and logs."
+            else
+              echo "No previous container image was available for rollback."
+            fi
+            exit 1
